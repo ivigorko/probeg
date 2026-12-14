@@ -1,0 +1,47 @@
+.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 8px;
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: .95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border-radius: 12px;
+}
+.nav-phone svg { color: var(--magenta-deep); }
+.nav-phone:hover { color: var(--magenta-deep); }
+a[href^="tel:"]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.footer-col a.club-phone { color: var(--paper); font-weight: 700; }
+.club-phone, .contact-phone .val { white-space: nowrap; }
+.contact-phone { min-height: 44px; align-items: center; }
+.contact-phone .val { font-size: 1rem; }
+.contact-phone .phone-label {
+  font: .78rem "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  opacity: .8;
+}
+@media (max-width: 1150px) {
+  .nav-phone span { display: none; }
+  .nav-phone { background: var(--paper); border: 1px solid var(--magenta-soft); }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav .nav-links { gap: 12px; font-size: .86rem; }
+  .nav .nav-right { gap: 8px; }
+  .nav .nav-cta { padding-inline: 14px; }
+  .nav .nav-logo img { height: 45px; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .cta-inner { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 419px) {
+  .cta-contacts .contact-row { grid-template-columns: 1fr; gap: 4px; }
+  .cta-contacts .contact-row .val { font-size: 1rem; }
+}
