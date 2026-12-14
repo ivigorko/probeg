@@ -2,6 +2,12 @@ name: Выпуск сайта ПРОБег
 
 on:
   workflow_dispatch:
+    inputs:
+      reviewed:
+        description: Код отчёта после проверки ожидаемых изменений. Обычно оставляйте пустым.
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -11,7 +17,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  visual:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      deployments: read
+    uses: ./.github/workflows/visual-check.yml
+    with:
+      reviewed: ${{ inputs.reviewed }}
+
   build:
+    needs: visual
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

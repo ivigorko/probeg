@@ -1,0 +1,87 @@
+name: Проверка скриншотов
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      reviewed:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Найти последний успешный выпуск Pages
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/deployments"
+          gh api "$endpoint?environment=github-pages&per_page=30" \
+            --jq '.[] | [.id, .sha] | @tsv' > "$RUNNER_TEMP/deployments.tsv"
+          while read -r id sha; do
+            state=$(gh api "$endpoint/$id/statuses?per_page=1" --jq '.[0].state')
+            if [[ "$state" == success && "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+              git cat-file -e "$sha^{commit}"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              echo "Опубликованная версия $sha"
+              exit 0
+            fi
+          done < "$RUNNER_TEMP/deployments.tsv"
+          echo "::error::Не удалось подтвердить опубликованную версию. Эталон не заменён."
+          exit 1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Подготовить браузер и файлы сайта
+        run: |
+          python -m pip install -r tools/visual-requirements.txt
+          python -m playwright install --with-deps chromium --only-shell
+          python -m unittest tools.visual_tests
+          python tools/build_public.py "$RUNNER_TEMP/candidate"
+
+      - name: Сравнить экраны
+        env:
+          BASE: ${{ steps.baseline.outputs.sha }}
+          REVIEWED: ${{ inputs.reviewed }}
+        run: |
+          python -u tools/visual_check.py --base "$BASE" --site "$RUNNER_TEMP/candidate" \
+            --output "$RUNNER_TEMP/screens" --approval "$REVIEWED"
+
+      - name: Сводка
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/screens/summary.md"; then
+            cat "$RUNNER_TEMP/screens/summary.md" >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Скачайте архив со снимками, распакуйте и откройте index.html.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Полный отчёт не создан. Проверьте журнал запуска.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Сохранить отчёт и снимки
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/screens/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 1
