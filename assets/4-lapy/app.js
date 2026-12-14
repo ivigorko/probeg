@@ -15,7 +15,7 @@
     try {
       var parsed = new URL(value, window.location.origin);
       return parsed.origin + parsed.pathname;
-    } catch (error) { return ""; }
+    } catch { return ""; }
   }
 
   function configureYandexMetrika() {
@@ -43,10 +43,15 @@
     }
     try {
       if (localStorage.getItem("probeg-consent") === "accept") window.loadYandexMetrika();
-    } catch (error) {}
+    } catch {}
   }
 
   configureYandexMetrika();
+  window.addEventListener("storage", function (event) {
+    if ((event.key === "probeg-consent" || event.key === null) && window.PR_M.loaded && event.newValue !== "accept") {
+      window.location.reload();
+    }
+  });
 
   var form = document.getElementById("registrationForm");
   var submitButton = document.getElementById("submitButton");
@@ -105,7 +110,7 @@
     try {
       var parsed = new URL(value);
       return (parsed.origin + parsed.pathname).slice(0, 500);
-    } catch (error) { return ""; }
+    } catch { return ""; }
   }
 
   function trackGoal(name) {
@@ -233,12 +238,12 @@
     });
     var format = form.querySelector('input[name="participationFormat"]:checked');
     data.participationFormat = format ? format.value : "";
-    try { sessionStorage.setItem(draftKey, JSON.stringify(data)); } catch (error) {}
+    try { sessionStorage.setItem(draftKey, JSON.stringify(data)); } catch {}
   }
 
   function restoreDraft() {
     var raw = null;
-    try { raw = sessionStorage.getItem(draftKey); } catch (error) {}
+    try { raw = sessionStorage.getItem(draftKey); } catch {}
     if (!raw) return;
     try {
       var data = JSON.parse(raw);
@@ -251,7 +256,7 @@
         }
       });
       toggleDogFields();
-    } catch (error) {}
+    } catch {}
   }
 
   function hostAllowed(origin) {
@@ -261,7 +266,7 @@
         if (host === allowed || host.endsWith("." + allowed)) return true;
         return allowed === "script.googleusercontent.com" && host.endsWith("-script.googleusercontent.com");
       });
-    } catch (error) { return false; }
+    } catch { return false; }
   }
 
   function handleResponse(event) {
@@ -274,7 +279,7 @@
         sessionStorage.removeItem(draftKey);
         sessionStorage.setItem("four-lapy-application-number", data.applicationNumber);
         sessionStorage.setItem("four-lapy-participation-format", form.querySelector('input[name="participationFormat"]:checked').value);
-      } catch (error) {}
+      } catch {}
       updateSubmissionProgress("Заявка зарегистрирована", "Открываем страницу с вашим номером.");
       trackGoal("4lapy_submit_success");
       window.location.assign(CONFIG.thanksUrl + "?application=" + encodeURIComponent(data.applicationNumber));
@@ -323,7 +328,7 @@
       var separator = CONFIG.endpoint.indexOf("?") >= 0 ? "&" : "?";
       var transport = document.getElementById("registrationTransport");
       if (transport) transport.src = CONFIG.endpoint + separator + "warmup=1";
-    } catch (error) {}
+    } catch {}
   }
 
   function scheduleServiceWarmup() {
@@ -458,17 +463,23 @@
     }
     function show() { banner.classList.add("show"); }
     function hide() { banner.classList.remove("show"); }
+    var showTimer;
     function save(value) {
-      try { localStorage.setItem(key, value); } catch (error) {}
+      window.clearTimeout(showTimer);
+      try { localStorage.setItem(key, value); } catch {}
       if (value === "accept" && typeof window.loadYandexMetrika === "function") window.loadYandexMetrika();
       hide();
+      if (value === "reject" && window.PR_M.loaded) {
+        window.ym(103646147, "destruct");
+        window.location.reload();
+      }
     }
     var stored = null;
-    try { stored = localStorage.getItem(key); } catch (error) {}
+    try { stored = localStorage.getItem(key); } catch {}
     placeBanner();
     if (typeof compactViewport.addEventListener === "function") compactViewport.addEventListener("change", placeBanner);
     else if (typeof compactViewport.addListener === "function") compactViewport.addListener(placeBanner);
-    if (!stored) window.setTimeout(show, 500);
+    if (stored !== "accept" && stored !== "reject") showTimer = window.setTimeout(show, 500);
     accept.addEventListener("click", function () { save("accept"); });
     reject.addEventListener("click", function () { save("reject"); });
     if (open) open.addEventListener("click", function () {

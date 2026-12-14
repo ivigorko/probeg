@@ -1,23 +1,26 @@
 """Run the same complete site checks locally and in CI (stdlib only)."""
-from pathlib import Path
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTER_ID = '103646147'
-METRIKA = re.compile(rb'mc\.yandex\.ru/watch/103646147|data-metrika-counter="103646147"')
+METRIKA = re.compile(rb'data-metrika-counter="103646147"')
 INSTAGRAM = re.compile(rb"href=[\"'][^\"'\n]*(instagram\.com|instagr\.am)", re.IGNORECASE)
 
 
 def check_metrika(root=ROOT):
     pages = sorted(path for path in root.rglob('*.html')
                    if path.is_file() and path.name != 'template.html')
-    missing = [path.relative_to(root).as_posix() for path in pages
-               if not METRIKA.search(path.read_bytes())]
+    missing = []
+    for path in pages:
+        data = path.read_bytes()
+        if len(METRIKA.findall(data)) != 1 or b'mc.yandex.ru/' in data:
+            missing.append(path.relative_to(root).as_posix())
     if missing:
-        print(f'Yandex.Metrika {COUNTER_ID} is missing on:')
+        print(f'Yandex.Metrika {COUNTER_ID} missing, duplicated or loaded directly on:')
         for name in missing:
             print(f'- {name}')
         return 1
@@ -65,7 +68,7 @@ def main():
         print(f'== {name} ==', flush=True)
         try:
             code = check()
-        except Exception as error:
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             print(f'{name}: {type(error).__name__}: {error}', flush=True)
             code = 1
         if code != 0:

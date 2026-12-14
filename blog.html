@@ -1261,41 +1261,42 @@
 <meta name="twitter:description" content="Техника, мотивация, питание, восстановление. Без воды — пишем то, что сами проверяем на тренировках клуба." />
 <meta name="twitter:image" content="https://yanaprobeg.ru/assets/blog/trener.jpg" />
 
-<!-- Cookie consent gate для Яндекс.Метрики (152-ФЗ). Метрика загружается ТОЛЬКО после явного согласия пользователя. -->
-<script>
-window.PR_M = { id: 103646147, loaded: false };
-window.loadYandexMetrika = function() {
-  if (window.PR_M.loaded) return;
-  window.PR_M.loaded = true;
-  (function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; } }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103646147','ym');
-  ym(103646147,'init',{ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-};
-try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandexMetrika(); } catch (e) {}
-</script>
-<!-- /Cookie consent gate -->
+
 
 <link rel="stylesheet" href="assets/club-phone.css">
+<script src="assets/consent.js" data-metrika-counter="103646147" defer></script>
+<style>
+  .cookie-banner {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
+    max-width: 760px; margin: 0 auto;
+    background: var(--ink); color: var(--paper);
+    border-radius: 14px; padding: 1.1rem 1.3rem;
+    box-shadow: 0 18px 50px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(236,30,118,0.3);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    transform: translateY(160%); transition: transform 0.4s var(--ease);
+    font-size: 0.92rem; line-height: 1.45;
+  }
+  .cookie-banner.show { transform: translateY(0); }
+  .cookie-banner .cookie-text { flex: 1 1 280px; }
+  .cookie-banner .cookie-text strong { display: block; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--magenta-soft); }
+  .cookie-banner .cookie-text a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
+  .cookie-banner .cookie-text a:hover { color: var(--paper); }
+  .cookie-banner .cookie-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .cookie-banner .cookie-btn { padding: 9px 18px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.82rem; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
+  .cookie-banner .cookie-btn:hover { transform: translateY(-1px); }
+  .cookie-banner .cookie-accept { background: var(--magenta); color: var(--paper); }
+  .cookie-banner .cookie-accept:hover { background: var(--magenta-deep); }
+  .cookie-banner .cookie-reject { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,0.3); }
+  .cookie-banner .cookie-reject:hover { border-color: var(--paper); }
+  @media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+</style>
 </head>
 <body>
-  <noscript><div><img src="https://mc.yandex.ru/watch/103646147" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
-<!-- Yandex.Metrika noscript (загружается только при наличии согласия) -->
-<noscript><div id="metrika-noscript"></div></noscript>
-<script>
-try { if (localStorage.getItem('probeg-consent') === 'accept') {
-  var img = document.createElement('img');
-  img.src = 'https://mc.yandex.ru/watch/103646147';
-  img.style.position = 'absolute';
-  img.style.left = '-9999px';
-  img.alt = '';
-  var n = document.getElementById('metrika-noscript');
-  if (n) n.appendChild(img);
-}} catch (e) {}
-</script>
+
 
 <!-- =========================== NAV =========================== -->
 <nav class="nav">
@@ -1655,9 +1656,9 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
 <!-- Cookie consent banner (152-ФЗ) -->
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
   <div class="cookie-text">
-    <strong>Мы используем cookies и Яндекс.Метрику</strong>
-    для аналитики посещаемости и улучшения сайта. Продолжая использовать сайт, вы соглашаетесь с
-    <a href="privacy-policy.html">политикой конфиденциальности</a>.
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="privacy-policy.html">Политика конфиденциальности</a>
   </div>
   <div class="cookie-actions">
     <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Принять</button>
@@ -1665,63 +1666,9 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
   </div>
 </div>
 
-<style>
-  .cookie-banner {
-    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
-    max-width: 760px; margin: 0 auto;
-    background: var(--ink); color: var(--paper);
-    border-radius: 14px; padding: 1.1rem 1.3rem;
-    box-shadow: 0 18px 50px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(236,30,118,0.3);
-    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-    transform: translateY(160%); transition: transform 0.4s var(--ease);
-    font-size: 0.92rem; line-height: 1.45;
-  }
-  .cookie-banner.show { transform: translateY(0); }
-  .cookie-banner .cookie-text { flex: 1 1 280px; }
-  .cookie-banner .cookie-text strong { display: block; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--magenta-soft); }
-  .cookie-banner .cookie-text a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
-  .cookie-banner .cookie-text a:hover { color: var(--paper); }
-  .cookie-banner .cookie-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
-  .cookie-banner .cookie-btn { padding: 9px 18px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.82rem; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
-  .cookie-banner .cookie-btn:hover { transform: translateY(-1px); }
-  .cookie-banner .cookie-accept { background: var(--magenta); color: var(--paper); }
-  .cookie-banner .cookie-accept:hover { background: var(--magenta-deep); }
-  .cookie-banner .cookie-reject { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,0.3); }
-  .cookie-banner .cookie-reject:hover { border-color: var(--paper); }
-  @media (max-width: 540px) {
-    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
-    .cookie-banner .cookie-actions { width: 100%; }
-    .cookie-banner .cookie-btn { flex: 1; }
-  }
-</style>
+
 
 <script>
-  // Cookie consent gate (152-ФЗ)
-  (function() {
-    const KEY = 'probeg-consent';
-    const banner = document.getElementById('cookieBanner');
-    const accept = document.getElementById('cookieAccept');
-    const reject = document.getElementById('cookieReject');
-    const openPrefs = document.getElementById('openCookiePrefs');
-    let saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (!saved) {
-      setTimeout(() => banner && banner.classList.add('show'), 700);
-    }
-    function decide(value) {
-      try { localStorage.setItem(KEY, value); } catch (e) {}
-      if (banner) banner.classList.remove('show');
-      if (value === 'accept' && typeof window.loadYandexMetrika === 'function') {
-        window.loadYandexMetrika();
-      }
-    }
-    if (accept) accept.addEventListener('click', () => decide('accept'));
-    if (reject) reject.addEventListener('click', () => decide('reject'));
-    if (openPrefs) openPrefs.addEventListener('click', () => {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      if (banner) banner.classList.add('show');
-    });
-  })();
 
   // Mobile menu
   const burger = document.getElementById('burger');

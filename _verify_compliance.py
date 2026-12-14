@@ -7,10 +7,10 @@
 4. JSON-LD в новых страницах валидный
 5. Внутренние ссылки на .html не битые
 """
-import re
-import json
-import sys
 import io
+import json
+import re
+import sys
 from pathlib import Path
 
 # Force UTF-8 output (PowerShell по умолчанию cp1251)
@@ -42,37 +42,15 @@ print('\n=== [1] Cookie consent gate (152-ФЗ) ===')
 for fname in ['index.html', 'blog.html']:
     html = (ROOT / fname).read_text(encoding='utf-8')
     print(f'\n[{fname}]')
-    if 'loadYandexMetrika' in html:
-        ok('contains loadYandexMetrika function (gated)')
+    script = (ROOT / 'assets/consent.js').read_text(encoding='utf-8')
+    if (html.count('src="assets/consent.js"') == 1
+            and html.count('data-metrika-counter="103646147"') == 1
+            and 'mc.yandex.ru/' not in html and 'cookieBanner' in html
+            and "if (saved === 'accept') loadYandexMetrika();" in script
+            and "if (value === 'accept') loadYandexMetrika();" in script):
+        ok('Один обработчик согласия, прямые запросы из HTML отсутствуют')
     else:
-        fail('no loadYandexMetrika function — Метрика грузится синхронно!')
-
-    # Проверяем только <head> — init Метрики допустим ТОЛЬКО внутри определения loadYandexMetrika
-    head_match = re.search(r'(?s)<head>(.*?)</head>', html)
-    head = head_match.group(1) if head_match else ''
-    init_match = re.search(r"ym\(\s*103646147\s*,\s*['\"]init['\"]", head)
-    if init_match:
-        init_pos = init_match.start()
-        fn_a = head.find('function loadYandexMetrika')
-        fn_b = head.find('loadYandexMetrika = function')
-        fn_pos = max(fn_a, fn_b)
-        if fn_pos == -1:
-            fail('init Метрики в <head> без gate-функции — нарушение 152-ФЗ')
-        elif init_pos < fn_pos:
-            fail('init Метрики в <head> ВЫЗЫВАЕТСЯ ДО определения gate — нарушение 152-ФЗ')
-        else:
-            ok('init Метрики в <head> — внутри gate-функции (cookie consent)')
-    else:
-        ok('init Метрики в <head> отсутствует (cookie consent gate корректен)')
-
-    if 'cookieBanner' in html and 'probeg-consent' in html:
-        ok('cookie-баннер и localStorage gate присутствуют')
-    else:
-        fail('нет cookie-баннера или gate')
-    if "localStorage.getItem('probeg-consent')" in html:
-        ok('auto-load Метрики при ранее данном согласии')
-    else:
-        warn('нет auto-load при ранее данном согласии')
+        fail('Проверьте счётчик и условие загрузки Метрики')
 
 
 # Test 2: новые страницы
@@ -110,7 +88,7 @@ for fname in ['index.html', 'privacy-policy.html', 'terms.html']:
             if isinstance(t, list):
                 t = '/'.join(t)
             ok(f'  block[{i}] type={t} name={n[:50]}')
-        except Exception as e:
+        except (ValueError, TypeError, AttributeError) as e:
             fail(f'  block[{i}] PARSE ERROR: {e}')
 
 

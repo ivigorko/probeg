@@ -593,26 +593,11 @@
   }
 </style>
 
-<!-- Cookie consent gate для Яндекс.Метрики (152-ФЗ) -->
-<script>
-window.PR_M = { id: 103646147, loaded: false };
-window.loadYandexMetrika = function() {
-  if (window.PR_M.loaded) return;
-  window.PR_M.loaded = true;
-  (function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; } }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103646147','ym');
-  ym(103646147,'init',{ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-};
-try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandexMetrika(); } catch (e) {}
-</script>
+
 <link rel="stylesheet" href="../assets/club-phone.css">
+<script src="../assets/consent.js" data-metrika-counter="103646147" defer></script>
 </head>
 <body>
-  <noscript><div><img src="https://mc.yandex.ru/watch/103646147" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -886,9 +871,9 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandex
 
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
   <div class="cookie-text">
-    <strong>Мы используем cookies и Яндекс.Метрику</strong>
-    для аналитики посещаемости и улучшения сайта. Продолжая использовать сайт, вы соглашаетесь с
-    <a href="../privacy-policy.html">политикой конфиденциальности</a>.
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="../privacy-policy.html">Политика конфиденциальности</a>
   </div>
   <div class="cookie-actions">
     <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Принять</button>
@@ -912,29 +897,7 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandex
 })();
 
 // Cookie consent gate (152-ФЗ)
-(function(){
-  var banner = document.getElementById('cookieBanner');
-  var accept = document.getElementById('cookieAccept');
-  var reject = document.getElementById('cookieReject');
-  var openPrefs = document.getElementById('openCookiePrefs');
-  if (!banner || !accept || !reject) return;
-  var consent = null;
-  try { consent = localStorage.getItem('probeg-consent'); } catch (e) {}
-  if (!consent) {
-    setTimeout(function(){ banner.classList.add('show'); }, 700);
-  }
-  function decide(value) {
-    try { localStorage.setItem('probeg-consent', value); } catch (e) {}
-    if (value === 'accept' && typeof window.loadYandexMetrika === 'function') window.loadYandexMetrika();
-    banner.classList.remove('show');
-  }
-  accept.addEventListener('click', function(){ decide('accept'); });
-  reject.addEventListener('click', function(){ decide('reject'); });
-  if (openPrefs) openPrefs.addEventListener('click', function(){
-    try { localStorage.removeItem('probeg-consent'); } catch (e) {}
-    banner.classList.add('show');
-  });
-})();
+
 
 // Reveal on scroll
 (function(){

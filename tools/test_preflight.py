@@ -1,14 +1,14 @@
 """Regression tests for CI/local orchestration and the migrated shell checks."""
-from contextlib import redirect_stdout
-from io import StringIO
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 import os
 import shutil
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import preflight
@@ -28,26 +28,24 @@ class PreflightTests(unittest.TestCase):
         path.write_bytes(data)
         return path
 
-    def test_both_metrika_forms_and_only_template_exemption(self):
-        self.write('page with spaces.html', b'mc.yandex.ru/watch/103646147')
-        self.write('nested/page.html', b'data-metrika-counter="103646147"')
+    def test_single_counter_and_no_direct_requests(self):
+        tag = b'data-metrika-counter="103646147"'
+        self.write('page with spaces.html', tag)
+        self.write('nested/page.html', tag)
         self.write('nested/template.html', b'no counter')
         with redirect_stdout(StringIO()):
             self.assertEqual(0, preflight.check_metrika(self.root))
-            self.write('blog.html', b'mc.yandex.ru/watch/999')
-            self.assertEqual(1, preflight.check_metrika(self.root))
+            for invalid in [tag + tag, tag + b'mc.yandex.ru/watch/103646147',
+                            tag + b'mc.yandex.ru/metrika/tag.js', b'mc.yandex.ru/watch/103646147']:
+                self.write('blog.html', invalid)
+                self.assertEqual(1, preflight.check_metrika(self.root))
 
-    @unittest.skipUnless(shutil.which('grep'), 'grep is unavailable')
-    def test_metrika_matches_legacy_grep(self):
-        cases = [b'mc.yandex.ru/watch/103646147', b'data-metrika-counter="103646147"',
-                 b'data-metrika-counter="999"', b'DATA-METRIKA-COUNTER="103646147"',
-                 b"data-metrika-counter='103646147'", b'no counter']
-        for source in cases:
+    def test_counter_id_and_case(self):
+        for source in [b'data-metrika-counter="999"', b'DATA-METRIKA-COUNTER="103646147"',
+                       b"data-metrika-counter='103646147'", b'no counter']:
             with self.subTest(source=source), redirect_stdout(StringIO()):
-                path = self.write('index.html', source)
-                old = subprocess.run(['grep', '-Eq',
-                    r'mc\.yandex\.ru/watch/103646147|data-metrika-counter="103646147"', str(path)])
-                self.assertEqual(old.returncode, preflight.check_metrika(self.root))
+                self.write('index.html', source)
+                self.assertEqual(1, preflight.check_metrika(self.root))
 
     @unittest.skipUnless(shutil.which('grep'), 'grep is unavailable')
     def test_instagram_matches_legacy_grep_in_both_directories(self):
@@ -58,8 +56,10 @@ class PreflightTests(unittest.TestCase):
             for source in cases:
                 with self.subTest(name=name, source=source), redirect_stdout(StringIO()):
                     path = self.write(name, source)
-                    old = subprocess.run(['grep', '-qiE',
-                        r'''href=["'][^"']*(instagram\.com|instagr\.am)''', str(path)])
+                    pattern = rb'''href=["'][^"']*(instagram\.com|instagr\.am)'''
+                    old = subprocess.run(['grep', '-qiE', '-f', '-', str(path)],
+                                         input=pattern + b'\n', check=False)
+                    self.assertIn(old.returncode, (0, 1))
                     self.assertEqual(int(old.returncode == 0), preflight.check_four_paws(self.root))
                     path.unlink()
 
@@ -73,9 +73,8 @@ class PreflightTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             preflight.check_four_paws(self.root)
         self.write('index.html', b'counter')
-        with patch.object(Path, 'read_bytes', side_effect=PermissionError('unreadable')):
-            with self.assertRaises(PermissionError):
-                preflight.check_metrika(self.root)
+        with patch.object(Path, 'read_bytes', side_effect=PermissionError('unreadable')), self.assertRaises(PermissionError):
+            preflight.check_metrika(self.root)
 
     def run_main(self, codes=(0, 0, 0, 0), metrika=0, four_paws=0, error=None):
         output = StringIO()

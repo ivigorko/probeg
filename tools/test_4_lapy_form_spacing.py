@@ -2,7 +2,6 @@ import re
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = (ROOT / "assets" / "4-lapy" / "styles.css").read_text(encoding="utf-8")
 

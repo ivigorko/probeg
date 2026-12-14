@@ -669,26 +669,11 @@
   }
 </style>
 
-<!-- Cookie consent gate для Яндекс.Метрики (152-ФЗ) -->
-<script>
-window.PR_M = { id: 103646147, loaded: false };
-window.loadYandexMetrika = function() {
-  if (window.PR_M.loaded) return;
-  window.PR_M.loaded = true;
-  (function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; } }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103646147','ym');
-  ym(103646147,'init',{ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-};
-try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandexMetrika(); } catch (e) {}
-</script>
+
 <link rel="stylesheet" href="../assets/club-phone.css">
+<script src="../assets/consent.js" data-metrika-counter="103646147" defer></script>
 </head>
 <body>
-  <noscript><div><img src="https://mc.yandex.ru/watch/103646147" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -929,6 +914,7 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandex
         <span>ИНН клуба ПРОБег · ОГРН · Крым, Симферополь</span>
       </div>
       <div class="footer-legal">
+        <button id="openCookiePrefs" type="button" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer">Настроить cookies</button>
         <a href="../privacy-policy.html">Политика конфиденциальности</a>
         <a href="../terms.html">Пользовательское соглашение</a>
       </div>
@@ -942,8 +928,9 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandex
 
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на cookie">
   <div class="cookie-text">
-    <strong>Cookie и аналитика</strong>
-    Мы используем Яндекс.Метрику для аналитики блога. Продолжая пользоваться сайтом, вы соглашаетесь на обработку cookie в соответствии с <a href="../privacy-policy.html">политикой конфиденциальности</a>.
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="../privacy-policy.html">Политика конфиденциальности</a>
   </div>
   <div class="cookie-actions">
     <button class="cookie-btn cookie-accept" id="cookieAccept">Согласен</button>
@@ -967,26 +954,7 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandex
   }
 })();
 
-(function(){
-  var banner = document.getElementById('cookieBanner');
-  var accept = document.getElementById('cookieAccept');
-  var reject = document.getElementById('cookieReject');
-  if (!banner || !accept || !reject) return;
-  var consent = null;
-  try { consent = localStorage.getItem('probeg-consent'); } catch (e) {}
-  if (!consent) {
-    setTimeout(function(){ banner.classList.add('show'); }, 600);
-  }
-  accept.addEventListener('click', function() {
-    try { localStorage.setItem('probeg-consent', 'accept'); } catch (e) {}
-    window.loadYandexMetrika && window.loadYandexMetrika();
-    banner.classList.remove('show');
-  });
-  reject.addEventListener('click', function() {
-    try { localStorage.setItem('probeg-consent', 'reject'); } catch (e) {}
-    banner.classList.remove('show');
-  });
-})();
+
 
 (function(){
   var els = document.querySelectorAll('.reveal');

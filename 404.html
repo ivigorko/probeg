@@ -46,12 +46,6 @@
   /* Vignette overlay */
   .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(0,0,0,.55) 95%);mix-blend-mode:multiply}
 
-  /* Loader (visible only while Three.js initializes) */
-  .loader{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#0A0510;transition:opacity .8s ease .2s;pointer-events:none}
-  .loader.hidden{opacity:0}
-  .loader-pulse{width:64px;height:64px;border-radius:50%;background:var(--magenta);box-shadow:0 0 60px 8px var(--magenta-glow);animation:pulse 1.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.05);opacity:1}}
-
   /* Text overlay */
   .overlay{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px clamp(36px,8vh,80px);text-align:center;pointer-events:none}
   .overlay > *{pointer-events:auto}
@@ -98,6 +92,12 @@
 
   @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 
+  .code-top { left: 0; width: 100%; text-align: center; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .code-top, .kicker, .title, .sub, .cta-row { opacity: 1; animation: none; }
+    .css-fallback::before, .css-fallback::after, .code-top .accent::before, .kicker-dot { animation: none; }
+  }
+  @media (max-height: 520px) { .code-top, .corner, .corner-r { display: none; } }
   @media (max-width:640px){
     .corner-r{display:none}
     .corner{top:14px;left:16px;font-size:.85rem}
@@ -107,29 +107,10 @@
     .cta,.cta-ghost{padding:14px 22px;font-size:.85rem}
   }
 </style>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-try {
-  if (localStorage.getItem('probeg-consent') === 'accept') {
 
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; } }
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103646147', 'ym');
-
-    ym(103646147, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-
-  }
-} catch (e) {}
-</script>
-<!-- /Yandex.Metrika counter -->
+<script src="/assets/consent.js" data-metrika-counter="103646147" defer></script>
 </head>
 <body>
-<!-- Yandex.Metrika noscript -->
-<noscript><div><img src="https://mc.yandex.ru/watch/103646147" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika noscript -->
 
 <canvas id="scene"></canvas>
 <div class="vignette"></div>
@@ -154,9 +135,9 @@ try {
 
 <h1 class="code-top" aria-hidden="true">4<span class="accent">0</span>4</h1>
 
-<div class="loader" id="loader"><div class="loader-pulse"></div></div>
 
-<div class="css-fallback" id="css-fallback">
+
+<div class="css-fallback show" id="css-fallback">
   <div class="css-fallback-grid"></div>
 </div>
 
@@ -189,9 +170,8 @@ const hasWebGL = (() => {
 if (!hasWebGL) {
   document.getElementById('css-fallback').classList.add('show');
   document.getElementById('scene').classList.add('fallback-hidden');
-  document.getElementById('loader').classList.add('hidden');
-  throw new Error('No WebGL — fallback shown');
-}
+
+} else {
 
 /* =========================================================
    CONSTANTS
@@ -785,12 +765,7 @@ function init() {
   if (composer) composer.render(0.016);
   else renderer.render(scene, camera);
 
-  /* hide loader */
-  const loader = document.getElementById('loader');
-  if (loader) {
-    loader.classList.add('hidden');
-    setTimeout(() => { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 1200);
-  }
+  document.getElementById('css-fallback').classList.remove('show');
 
   requestAnimationFrame(tick);
 }
@@ -802,6 +777,7 @@ if (document.fonts && document.fonts.ready) {
   setTimeout(init, 1500);
 } else {
   init();
+}
 }
 </script>
 

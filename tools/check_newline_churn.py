@@ -1,11 +1,11 @@
 """Reject mass newline-only changes in existing text files."""
 from __future__ import annotations
 
-from difflib import SequenceMatcher
-from pathlib import Path
 import os
 import subprocess
 import sys
+from difflib import SequenceMatcher
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {
@@ -38,8 +38,7 @@ def newline_churn(before: bytes, after: bytes) -> tuple[int, int, int]:
 
 def git(*args: str) -> subprocess.CompletedProcess[bytes]:
     return subprocess.run(
-        ['git', *args], cwd=ROOT, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, check=False
+        ['git', *args], cwd=ROOT, capture_output=True, check=False
     )
 
 

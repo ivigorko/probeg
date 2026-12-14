@@ -1,6 +1,5 @@
-from pathlib import Path
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,15 +18,18 @@ class FourLapyLocationTest(unittest.TestCase):
             "https://yandex.ru/maps/org/skver_imeni_vladimira_zhirinovskogo/171459332497/",
             index,
         )
-        self.assertIn("Детские слоты открыты", index)
-        self.assertIn("Участвовать можно с 4 лет", index)
+        self.assertNotIn("Детские слоты открыты", index)
+        self.assertIn("Возраст участников — от 4 лет", index)
         self.assertIn("1 км и 1 500 рублей", index)
         self.assertNotIn("500 м", index)
 
-    def test_extended_registration_deadline_is_visible(self):
+    def test_archive_no_longer_offers_registration(self):
         index = (ROOT / "4-lapy" / "index.html").read_text(encoding="utf-8")
 
-        self.assertEqual(index.count("Регистрацию продлили до 8 ноября включительно"), 2)
+        self.assertIn("Регистрация завершена", index)
+        self.assertIn('id="registration"', index)
+        for text in ("Регистрацию продлили", "Регистрация скоро", "<form", "<iframe", "tbank.ru", "Оплатите"):
+            self.assertNotIn(text, index)
         self.assertNotIn("Регистрация открыта до 31 октября", index)
         self.assertNotIn("До 31 октября включительно", index)
 

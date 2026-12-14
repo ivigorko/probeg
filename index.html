@@ -395,7 +395,7 @@
   .level-card h3 { font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 1.4rem; letter-spacing: -0.01em; }
   .level-card p { color: var(--ink-muted); font-size: 0.96rem; line-height: 1.5; }
   .level-bar { height: 5px; border-radius: 999px; background: var(--magenta-soft); overflow: hidden; margin-top: auto; }
-  .level-bar i { display: block; height: 100%; background: var(--magenta); width: 0; border-radius: 999px; transition: width 1.1s var(--ease); }
+  .level-bar i { display: block; height: 100%; background: var(--magenta); width: var(--level); border-radius: 999px; transition: width 1.1s var(--ease); }
 
   /* =========================================================
      VALUES
@@ -618,14 +618,19 @@
     padding: 14px 24px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.9rem;
     box-shadow: 0 14px 34px -10px rgba(138,14,69,0.7); transition: transform 0.35s var(--ease);
   }
-  .float-cta.show { transform: translate(-50%, 0); }
+  .float-cta { width: max-content; max-width: calc(100% - 24px); text-align: center;
+    font-size: clamp(.72rem, 3.6vw, .9rem); padding-inline: 14px; justify-content: center;
+    bottom: calc(16px + env(safe-area-inset-bottom)); visibility: hidden; }
+  .float-cta.show { transform: translate(-50%, 0); visibility: visible; }
+  body.menu-open .float-cta, body:has(.cookie-banner.show) .float-cta { visibility: hidden; }
   @media (max-width: 860px){ .float-cta { display: inline-flex; } }
 
   /* =========================================================
      REVEAL
      ========================================================= */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
-  .reveal.is-in { opacity: 1; transform: translateY(0); }
+  .pending:not(.is-in) .level-bar i { width: 0; }
+  .reveal.pending { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+  .reveal.pending.is-in { opacity: 1; transform: translateY(0); }
   .reveal[data-delay="1"]{ transition-delay: 0.08s; }
   .reveal[data-delay="2"]{ transition-delay: 0.16s; }
   .reveal[data-delay="3"]{ transition-delay: 0.24s; }
@@ -633,49 +638,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .hero-headline span { opacity: 1; transform: none; }
-    .reveal { opacity: 1; transform: none; }
+    .reveal.pending { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
   }
   #blog a[href="blog/oktyabr-2026.html"] .post-cover::after { display: none; }
 </style>
-<!-- Cookie consent gate для Яндекс.Метрики (152-ФЗ). Метрика загружается ТОЛЬКО после явного согласия пользователя. -->
-<script>
-window.PR_M = { id: 103646147, loaded: false };
-window.loadYandexMetrika = function() {
-  if (window.PR_M.loaded) return;
-  window.PR_M.loaded = true;
-  (function(m,e,t,r,i,k,a){
-    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; } }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103646147','ym');
-  ym(103646147,'init',{ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-};
-// Принято ранее — загрузить автоматически.
-try { if (localStorage.getItem('probeg-consent') === 'accept') window.loadYandexMetrika(); } catch (e) {}
-</script>
-<!-- /Cookie consent gate -->
+
 
 <link rel="stylesheet" href="assets/club-phone.css">
+<script src="assets/consent.js" data-metrika-counter="103646147" defer></script>
 </head>
 
 <body id="top">
-  <noscript><div><img src="https://mc.yandex.ru/watch/103646147" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
-<!-- Yandex.Metrika noscript (загружается только при наличии согласия) -->
-<noscript><div id="metrika-noscript"></div></noscript>
-<script>
-// Если согласие есть, добавить img-пиксель в noscript
-try { if (localStorage.getItem('probeg-consent') === 'accept') {
-  var img = document.createElement('img');
-  img.src = 'https://mc.yandex.ru/watch/103646147';
-  img.style.position = 'absolute';
-  img.style.left = '-9999px';
-  img.alt = '';
-  var n = document.getElementById('metrika-noscript');
-  if (n) n.appendChild(img);
-}} catch (e) {}
-</script>
+
 
 <div class="progress" id="progress"></div>
 
@@ -767,8 +742,8 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
 <!-- =========================== STATS =========================== -->
 <section class="stats" aria-label="Коротко о клубе">
   <div class="wrap stats-grid reveal">
-    <div class="stat"><strong data-count="4" data-suffix="">0</strong><span>тренировки в неделю</span></div>
-    <div class="stat"><strong data-count="3" data-suffix="">0</strong><span>уровня подготовки</span></div>
+    <div class="stat"><strong data-count="4" data-suffix="">4</strong><span>тренировки в неделю</span></div>
+    <div class="stat"><strong data-count="3" data-suffix="">3</strong><span>уровня подготовки</span></div>
     <div class="stat"><strong>20+</strong><span>км на лонгране</span></div>
     <div class="stat"><strong>0 ₽</strong><span>первая тренировка</span></div>
   </div>
@@ -832,19 +807,19 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
         <span class="lvl-num">Уровень 01</span>
         <h3>Новичок</h3>
         <p>Первые 5 км. Учимся дышать, держать темп, не получать травм. Старт с любой физической формой.</p>
-        <div class="level-bar"><i data-w="34%"></i></div>
+        <div class="level-bar"><i style="--level: 34%"></i></div>
       </div>
       <div class="level-card">
         <span class="lvl-num">Уровень 02</span>
         <h3>Продолжающий</h3>
         <p>Регулярные пробежки 15–25 км в неделю. Подготовка к первым забегам на 5 и 10 км.</p>
-        <div class="level-bar"><i data-w="66%"></i></div>
+        <div class="level-bar"><i style="--level: 66%"></i></div>
       </div>
       <div class="level-card">
         <span class="lvl-num">Уровень 03</span>
         <h3>Подготовленный</h3>
         <p>30+ км в неделю. Подготовка к полумарафонам и марафонам, работа над скоростью и пульсовыми зонами.</p>
-        <div class="level-bar"><i data-w="100%"></i></div>
+        <div class="level-bar"><i style="--level: 100%"></i></div>
       </div>
     </div>
   </div>
@@ -1212,9 +1187,9 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
 <!-- Cookie consent banner (152-ФЗ). Показывается, если в localStorage нет решения. -->
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
   <div class="cookie-text">
-    <strong>Мы используем cookies и Яндекс.Метрику</strong>
-    для аналитики посещаемости и улучшения сайта. Продолжая использовать сайт, вы соглашаетесь с
-    <a href="privacy-policy.html">политикой конфиденциальности</a>.
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="privacy-policy.html">Политика конфиденциальности</a>
   </div>
   <div class="cookie-actions">
     <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Принять</button>
@@ -1223,33 +1198,6 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
 </div>
 
 <script>
-  // Cookie consent gate (152-ФЗ)
-  (function() {
-    const KEY = 'probeg-consent';
-    const banner = document.getElementById('cookieBanner');
-    const accept = document.getElementById('cookieAccept');
-    const reject = document.getElementById('cookieReject');
-    const openPrefs = document.getElementById('openCookiePrefs');
-    let saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (!saved) {
-      // Показываем баннер с задержкой (не раздражаем на первых секундах)
-      setTimeout(() => banner && banner.classList.add('show'), 700);
-    }
-    function decide(value) {
-      try { localStorage.setItem(KEY, value); } catch (e) {}
-      if (banner) banner.classList.remove('show');
-      if (value === 'accept' && typeof window.loadYandexMetrika === 'function') {
-        window.loadYandexMetrika();
-      }
-    }
-    if (accept) accept.addEventListener('click', () => decide('accept'));
-    if (reject) reject.addEventListener('click', () => decide('reject'));
-    if (openPrefs) openPrefs.addEventListener('click', () => {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      if (banner) banner.classList.add('show');
-    });
-  })();
 
   // Mobile menu
   const burger = document.getElementById('burger');
@@ -1263,30 +1211,43 @@ try { if (localStorage.getItem('probeg-consent') === 'accept') {
   // Scroll progress + floating CTA
   const progress = document.getElementById('progress');
   const floatCta = document.getElementById('floatCta');
+  const bookingAreas = document.querySelectorAll('.schedule-grid, .pricing-grid, #join, footer');
   const onScroll = () => {
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
     progress.style.width = p + '%';
-    if (h.scrollTop > 640) floatCta.classList.add('show'); else floatCta.classList.remove('show');
+    const show = h.scrollTop > 640 && innerWidth <= 860 && !Array.from(bookingAreas).some(function (area) {
+      const rect = area.getBoundingClientRect();
+      return rect.top < innerHeight && rect.bottom > innerHeight - 100;
+    });
+    floatCta.classList.toggle('show', show);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
-  // Reveal on scroll
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-in');
-        // level bars
-        e.target.querySelectorAll('.level-bar i').forEach(bar => { bar.style.width = bar.dataset.w; });
-        // counters
-        e.target.querySelectorAll('[data-count]').forEach(el => animateCount(el));
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  // The unenhanced page stays readable, including when observation fails.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sections = document.querySelectorAll('.reveal');
+    try {
+      const observer = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+          entry.target.querySelectorAll('[data-count]').forEach(animateCount);
+        }
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top < innerHeight) return;
+        observer.observe(section);
+        section.classList.add('pending');
+      });
+    } catch {
+      sections.forEach(function (section) { section.classList.remove('pending'); });
+    }
+  }
 
   // Counter animation
   function animateCount(el){

@@ -1,10 +1,10 @@
 """Tests for newline churn detection."""
-from pathlib import Path
-from unittest.mock import patch
 import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_newline_churn as checker
