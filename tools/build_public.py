@@ -4,7 +4,8 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ('index.html', 'blog.html', 'privacy-policy.html', 'terms.html', '404.html')
+PAGES = ('index.html', 'blog.html', 'privacy-policy.html', 'terms.html', '404.html',
+         'trener-po-begu/index.html')
 STATIC = ('CNAME', '.nojekyll', 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'favicon.ico')
 ASSET_TYPES = {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.css', '.js', '.woff2', '.ico'}
 
