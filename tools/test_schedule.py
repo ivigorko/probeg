@@ -82,6 +82,16 @@ class ScheduleTests(unittest.TestCase):
                 self.assertEqual(count, len(references))
                 self.assertEqual(updated, apply_schedule(updated, self.free_run)[0])
 
+    def test_running_coach_article_keeps_free_run_in_sync(self):
+        article = read_html(schedule_common.ROOT / 'blog/trener-po-begu-simferopol.html')
+        changed = dict(self.free_run, dayOfWeek='Tuesday', time='11:15',
+                       place='парк Победы', meeting_point='в парке Победы')
+        updated, references = apply_schedule(article, changed)
+        self.assertEqual(len(references), 3)
+        self.assertIn('открытая пробежка по вторникам. Она бесплатная каждую неделю. '
+                      'Встречаемся в 11:15 в парке Победы.', updated)
+        self.assertEqual(article, apply_schedule(updated, self.free_run)[0])
+
     def test_coach_free_run_including_booking(self):
         source = read_html(schedule_common.ROOT / 'trener-po-begu/index.html')
         changed = dict(self.free_run, dayOfWeek='Tuesday', time='11:15',

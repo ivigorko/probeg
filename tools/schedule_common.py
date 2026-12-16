@@ -21,8 +21,12 @@ WEEKDAYS = {
     'Sunday': ('воскресенье', 'в воскресенье', 'каждое воскресенье', 'воскресеньям', 'воскресеньях', 'ВС'),
 }
 
+OPEN_RUN = {key: f'пробежка по {forms[3]}' for key, forms in WEEKDAYS.items()}
+OPEN_RUN['Saturday'] = 'субботняя пробежка'
+
 # Полные контексты бесплатной пробежки сохраняют остальные дни и маршруты.
 BINDINGS = (
+    'открытая {open_run}. Она бесплатная каждую неделю. Встречаемся в {time} {meeting_point}.',
     'На открытую пробежку собираемся {meeting_point} {each_day} в {time}.',
     '<div class="caption">Симферополь · {place_title}</div>',
     '<h2 id="invitation">Бежим<br>{on_day}?</h2>',
@@ -89,6 +93,7 @@ def schedule_values(free_run: dict) -> dict[str, str]:
         'on_day_title': on_day.capitalize(), 'each_day': each_day,
         'each_day_title': each_day.capitalize(), 'plural_day': plural,
         'prepositional_days': prepositional, 'short_day': short,
+        'open_run': OPEN_RUN[free_run['dayOfWeek']],
         'schema_day': free_run['dayOfWeek'], 'rest_days': rest.capitalize(),
         'time': free_run['time'], 'place': free_run['place'],
         'meeting_point': free_run['meeting_point'],
@@ -152,6 +157,8 @@ def binding_pattern(template: str) -> str:
                 elif field.endswith('_title'):
                     forms = [value.capitalize() for value in forms]
                 parts.append('(?:' + '|'.join(re.escape(value) for value in forms) + ')')
+            elif field == 'open_run':
+                parts.append('(?:' + '|'.join(map(re.escape, OPEN_RUN.values())) + ')')
             elif field == 'schema_day':
                 parts.append('(?:' + '|'.join(WEEKDAYS) + ')')
             elif field == 'time':
