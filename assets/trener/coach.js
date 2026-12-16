@@ -52,6 +52,18 @@ positionBar();
   // Подгружаем ближайшие кадры и меняем изображение после декодирования.
   const cache=new Map(), failures=new Set();
   let shown=0, inflight=0, direction=1;
+  // Сначала отдаём канал первому кадру. На ошибке тоже продолжаем загрузку.
+  let posterReady=film.complete;
+  if(!posterReady){
+    function startBuffer(){
+      posterReady=true;
+      film.removeEventListener('load',startBuffer);
+      film.removeEventListener('error',startBuffer);
+      fillBuffer();
+    }
+    film.addEventListener('load',startBuffer);
+    film.addEventListener('error',startBuffer);
+  }
   film.dataset.frame='0';
   function showDecoded(index){
     if(index===shown)return;
@@ -62,7 +74,7 @@ positionBar();
     film.dataset.frame=String(index);
   }
   function fillBuffer(){
-    if(!pinned)return;
+    if(!pinned||!posterReady)return;
     const ahead=navigator.connection?.saveData ? 1 : 4;
     for(const [index,entry] of cache){
       if(entry.ready&&((index-frame)*direction < -2||Math.abs(index-frame)>ahead))cache.delete(index);

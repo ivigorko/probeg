@@ -296,6 +296,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @font-face{font-family:'Unbounded';font-weight:800;src:url(/assets/trener/font/unbounded-800.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Unbounded';font-weight:900;src:url(/assets/trener/font/unbounded-900.woff2) format('woff2');font-display:swap}
 
+/* Основные символы. Начало блока build_coach_fonts.py */
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(/assets/trener/font/jetbrainsmono-400-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(/assets/trener/font/jetbrainsmono-500-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(/assets/trener/font/jetbrainsmono-700-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Manrope';font-weight:400;src:url(/assets/trener/font/manrope-400-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Manrope';font-weight:500;src:url(/assets/trener/font/manrope-500-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;src:url(/assets/trener/font/manrope-600-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Manrope';font-weight:700;src:url(/assets/trener/font/manrope-700-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Manrope';font-weight:800;src:url(/assets/trener/font/manrope-800-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Unbounded';font-weight:600;src:url(/assets/trener/font/unbounded-600-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+@font-face{font-family:'Unbounded';font-weight:800;src:url(/assets/trener/font/unbounded-800-core.woff2) format('woff2');font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+0401,U+0410-044F,U+0451,U+2010-2015,U+2018-201F,U+2022,U+2026,U+202F,U+20BD,U+2116,U+2212}
+/* Конец блока build_coach_fonts.py */
+
 
   /* =========================================================
      RESET & TOKENS

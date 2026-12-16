@@ -44,6 +44,19 @@ class CoachTests(unittest.TestCase):
                 page.locator('#cookieReject').click()
                 self.assertEqual(page.evaluate('typeof window.ym'), 'undefined')
 
+    def test_animation_starts_with_poster_and_four_frames(self):
+        page = self.visit()
+        page.wait_for_load_state('networkidle')
+        timings = page.evaluate("""() => performance.getEntriesByType('resource')
+            .filter(entry => entry.name.includes('/assets/trener/run/'))
+            .map(entry => [entry.name.split('/').pop(), entry.startTime, entry.responseEnd])""")
+        frames = {name: (start, end) for name, start, end in timings}
+        self.assertEqual(set(frames), {f'{i:03}.webp' for i in range(5)})
+        self.assertTrue(all(start >= frames['000.webp'][1]
+                            for name, (start, _) in frames.items() if name != '000.webp'))
+        self.assertEqual({p.name for p in (ROOT / 'assets/trener/run').glob('*.webp')},
+                         {f'{i:03}.webp' for i in range(116)})
+
     def test_landscape_menu(self):
         page = self.visit(844, 390)
         page.locator('#burger').click()
