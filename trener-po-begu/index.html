@@ -101,7 +101,7 @@
       <a href="https://vk.com/probeg_simf" target="_blank" rel="noopener" class="nav-cta">
         ВКонтакте
       </a>
-      <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
@@ -230,7 +230,7 @@
         <h2 id="invitation">Бежим<br>в субботу?</h2>
         <p>Встречаемся в <strong>10:00</strong>. Открытая пробежка бесплатная. Напишите Яне, чтобы узнать точку сбора.</p>
         <div class="actions">
-          <button class="go white" data-book data-sat type="button"><span>Записаться на субботу</span></button>
+          <button class="go white" data-book data-free-run type="button"><span>Записаться на субботу</span></button>
             <a class="booking-link go white" href="https://vk.com/probeg_simf" target="_blank" rel="noopener"><span>Написать Яне в ВК</span></a>
           <button class="quiet" type="button" data-book data-day>В другой день</button>
         </div>
@@ -261,7 +261,7 @@
       <div class="slots">
         <label><input type="radio" name="day" value="wed"><span><strong>Ср, 19:00</strong>Темповая</span></label>
         <label><input type="radio" name="day" value="fri"><span><strong>Пт, 19:00</strong>Силовая</span></label>
-        <label><input type="radio" name="day" value="sat"><span><strong>Сб, 10:00</strong>Парк Шевченко</span></label>
+        <label><input type="radio" name="day" value="free" data-draft="Приду в субботу в 10:00. Где встречаемся в парке Шевченко?"><span data-free-slot><strong>Сб, 10:00</strong>Парк Шевченко</span></label>
         <label><input type="radio" name="day" value="sun"><span><strong>Вс, 09:00</strong>Длительная, 20+ км</span></label>
       </div>
     </div>
@@ -323,7 +323,7 @@
 
 
 <!-- Cookie consent banner (152-ФЗ). Показывается, если в localStorage нет решения. -->
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
+<div class="cookie-banner" id="cookieBanner" data-immediate role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
   <div class="cookie-text">
     <strong>Настройки cookies</strong>
     Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.

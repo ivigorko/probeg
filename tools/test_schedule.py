@@ -82,6 +82,23 @@ class ScheduleTests(unittest.TestCase):
                 self.assertEqual(count, len(references))
                 self.assertEqual(updated, apply_schedule(updated, self.free_run)[0])
 
+    def test_coach_free_run_including_booking(self):
+        source = read_html(schedule_common.ROOT / 'trener-po-begu/index.html')
+        changed = dict(self.free_run, dayOfWeek='Tuesday', time='11:15',
+                       place='парк Победы', meeting_point='в парке Победы')
+        updated, _ = apply_schedule(source, changed)
+        for expected in (
+            'в парке Победы каждый вторник в 11:15', 'Симферополь · Парк Победы',
+            'Бежим<br>во вторник?', 'Встречаемся в <strong>11:15</strong>',
+            'Записаться на вторник', 'Вт, 11:15</strong>Парк Победы',
+            'Приду во вторник в 11:15. Где встречаемся в парке Победы?',
+            'Ср, 19:00', 'Пт, 19:00', 'Вс, 09:00',
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, updated)
+        self.assertEqual(updated, apply_schedule(updated, changed)[0])
+        self.assertEqual(source, apply_schedule(updated, self.free_run)[0])
+
     def test_line_endings_are_preserved(self):
         source = footer('ВТ 19:15 · Гагаринский парк') + '\r\nСреда 19:00\r\n'
         self.assertEqual(footer('СБ 10:00 · парк Шевченко') + '\r\nСреда 19:00\r\n',

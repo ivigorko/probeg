@@ -1,0 +1,99 @@
+"""Проверки посадочной с анимацией. ВК, буфер обмена и счётчик заменены локально."""
+import unittest
+
+from playwright.sync_api import sync_playwright
+
+from tools.visual_check import ORIGIN, ROOT, resources
+
+
+class CoachTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        pw = sync_playwright().start()
+        cls.addClassCleanup(pw.stop)
+        cls.browser = pw.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+
+    def visit(self, width=390, height=844, fragment='', first_visit=False):
+        page = self.browser.new_page(viewport={'width': width, 'height': height})
+        self.addCleanup(page.close)
+        page.set_default_timeout(6000)
+        missing = set()
+        self.addCleanup(self.assertFalse, missing)
+        page.route('**/*', lambda route: resources(route, ROOT, {}, missing))
+        if not first_visit:
+            page.add_init_script("localStorage.setItem('probeg-consent', 'reject')")
+        page.goto(ORIGIN + '/trener-po-begu/' + fragment)
+        page.evaluate('document.fonts.ready')
+        page.add_style_tag(content='* {transition: none !important}')
+        return page
+
+    def test_first_visit(self):
+        for width, height in [(320, 568), (390, 844), (820, 1040), (1366, 768)]:
+            with self.subTest(width=width):
+                page = self.visit(width, height, first_visit=True)
+                page.wait_for_selector('#cookieBanner.show')
+                cta = page.locator('.opening [data-book]')
+                rect = cta.bounding_box()
+                banner = page.locator('#cookieBanner').bounding_box()
+                self.assertTrue(rect['y'] + rect['height'] <= banner['y'] or
+                                rect['x'] + rect['width'] <= banner['x'])
+                cta.click()
+                self.assertTrue(page.locator('#join-form').is_visible())
+                page.keyboard.press('Escape')
+                page.locator('#cookieReject').click()
+                self.assertEqual(page.evaluate('typeof window.ym'), 'undefined')
+
+    def test_landscape_menu(self):
+        page = self.visit(844, 390)
+        page.locator('#burger').click()
+        for item in page.locator('#mobileMenu a').all():
+            item.scroll_into_view_if_needed()
+            self.assertTrue(item.evaluate("""a => {
+                const r = a.getBoundingClientRect();
+                return a.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+            }"""), item.inner_text())
+        page.keyboard.press('Escape')
+        self.assertFalse(page.locator('#mobileMenu').is_visible())
+
+    def test_direct_link_and_animation(self):
+        page = self.visit(fragment='#yana')
+        page.wait_for_selector('#film-stage[data-scene="2"] #yana:not([inert])')
+        page.locator('[data-choice="3"]').click()
+        page.locator('.next-part').click()
+        page.wait_for_selector('#film-stage[data-scene="3"] #stride:not([inert])')
+        page.locator('#next-question').click()
+        page.locator('#together [data-book]').click()
+        self.assertIn('42,2', page.locator('#message').input_value())
+
+    def test_vk_goals(self):
+        page = self.visit()
+        page.evaluate("""() => {
+            window.goals = [];
+            window.ym = (id, method, name) => window.goals.push(name);
+            window.open = url => window.goals.push(url);
+            Object.defineProperty(navigator, 'clipboard', {value: {
+                writeText: async text => {
+                    if (!window.canCopy) throw Error('denied');
+                    window.copied = text;
+                }
+            }});
+            document.execCommand = () => false;
+        }""")
+        page.locator('#join .go[data-book]').click()
+        message = page.locator('#message')
+        draft = message.input_value()
+        self.assertIn(page.locator('#invitation + p strong').inner_text(), draft)
+        link = page.locator('#open-vk')
+        link.click()
+        self.assertTrue(page.locator('#manual-vk').is_visible())
+        message.fill('')
+        link.click()
+        self.assertEqual(page.evaluate('goals'), ['coach_form_open'])
+        message.fill(draft)
+        page.evaluate('window.canCopy = true')
+        link.click()
+        self.assertEqual(page.evaluate('copied'), draft)
+        self.assertCountEqual(page.evaluate('goals'), [
+            'coach_form_open', 'coach_draft_copied', 'coach_vk_click', link.get_attribute('href')
+        ])

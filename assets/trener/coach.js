@@ -1,11 +1,25 @@
-// Mobile menu
-  const burger = document.getElementById('burger');
-  const closeMenu = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false'); };
-  burger.addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', closeMenu));
+const burger = document.getElementById('burger');
+function toggleMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  document.querySelectorAll('main,footer').forEach(el => { el.inert = open; });
+}
+burger.addEventListener('click', () => toggleMenu(!document.body.classList.contains('menu-open')));
+document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+matchMedia('(max-width: 860px)').addEventListener('change', () => toggleMenu(false));
+document.addEventListener('keydown', event => {
+  if(event.key==='Escape' && document.body.classList.contains('menu-open')){
+    toggleMenu(false);
+    burger.focus({preventScroll:true});
+  }
+});
+
+const notice = document.getElementById('cookieBanner');
+if (notice && typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--notice-height', notice.offsetHeight + 'px');
+  }).observe(notice);
+}
 
 
 const progress=document.getElementById('progress');
@@ -270,15 +284,23 @@ positionBar();
     lastAt=q('#join').getBoundingClientRect().top+scrollY;
     draw();
   }
-  function go(i) {
-    if(!pinned){scenes[i].scrollIntoView({block:'start'});return;}
-    window.scrollTo({top:startAt+height*stops[i],behavior:'smooth'});
+  function go(i, behavior='smooth') {
+    if(!pinned){scenes[i].scrollIntoView({block:'start',behavior:reduce.matches?'instant':behavior});return;}
+    window.scrollTo({top:startAt+height*stops[i],behavior});
   }
   all('[data-scene]:not(#film-stage)').forEach(el=>el.addEventListener('click',()=>go(Number(el.dataset.scene))));
   all('a[href="#yana"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(2);}));
   window.addEventListener('scroll',refresh,{passive:true});
   window.addEventListener('resize',measure);
-  window.addEventListener('load',measure);
+  // В закреплённой анимации секции лежат друг над другом. Якорю нужна позиция сцены.
+  function followHash(){
+    if(location.hash==='#yana')go(2,'instant');
+  }
+  window.addEventListener('hashchange',followHash);
+  window.addEventListener('load',()=>{
+    measure();
+    requestAnimationFrame(followHash);
+  });
   reduce.addEventListener('change',measure);
   document.fonts.ready.then(measure);
   all('.queries details').forEach(el=>el.addEventListener('toggle',()=>{
@@ -297,11 +319,12 @@ positionBar();
     'Моя цель — полумарафон на 21,1 км.',
     'Готовлюсь к марафону на 42,2 км.'
   ];
+  const freeRun=when.querySelector('[value="free"]');
   const days={
     flex:'Когда и где можно встретиться?',
     wed:'Мне удобно в среду в 19:00. Где встречаемся?',
     fri:'Мне удобно в пятницу в 19:00. Где встречаемся?',
-    sat:'Приду в субботу в 10:00. Где встречаемся в парке Шевченко?',
+    free:freeRun.dataset.draft,
     sun:'Мне удобно в воскресенье в 09:00. Подойдёт ли мне длительная пробежка?'
   };
   const brief='Яна, здравствуйте! Хочу на пробную тренировку.';
@@ -356,8 +379,8 @@ positionBar();
   }
   function launch(button){
     purpose.selectedIndex=selected===null?0:selected+1;
-    if(button.hasAttribute('data-sat')) q('[name="day"][value="sat"]').checked=true;
-    if(button.hasAttribute('data-day')&&q('[name="day"][value="sat"]').checked) q('[name="day"][value="flex"]').checked=true;
+    if(button.hasAttribute('data-free-run')) freeRun.checked=true;
+    if(button.hasAttribute('data-day')&&freeRun.checked) when.querySelector('[value="flex"]').checked=true;
     draft();
     dialog.showModal();
     if(typeof window.ym==='function')window.ym(103646147,'reachGoal','coach_form_open');
@@ -408,15 +431,14 @@ positionBar();
     if(copied){
       status.textContent='Текст скопирован. Вставьте его в чат и нажмите «Отправить».';
       window.open(link.href,'_blank','noopener,noreferrer');
+      if(typeof window.ym==='function')window.ym(103646147,'reachGoal','coach_vk_click');
     }else{
       status.textContent='Скопируйте выделенный текст вручную и откройте ВКонтакте.';
     }
   });
 })();
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape')closeMenu();
-});
 document.addEventListener('click',event=>{
+  if(event.defaultPrevented)return;
   const href=event.target.closest('a')?.getAttribute('href');
   if(!href||typeof window.ym!=='function')return;
   if(href.startsWith('tel:'))window.ym(103646147,'reachGoal','coach_phone_click');

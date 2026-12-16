@@ -52,7 +52,10 @@
   });
   if (!banner) return;
   banner.inert = true;
-  if (saved !== 'reject' && saved !== 'accept') timer = setTimeout(show, 700);
+  if (saved !== 'reject' && saved !== 'accept') {
+    if (banner.hasAttribute('data-immediate')) show();
+    else timer = setTimeout(show, 700);
+  }
   document.getElementById('cookieAccept').addEventListener('click', function () { decide('accept'); });
   document.getElementById('cookieReject').addEventListener('click', function () { decide('reject'); });
   if (prefs) prefs.addEventListener('click', function () {

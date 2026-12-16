@@ -23,6 +23,13 @@ WEEKDAYS = {
 
 # Полные контексты бесплатной пробежки сохраняют остальные дни и маршруты.
 BINDINGS = (
+    'На открытую пробежку собираемся {meeting_point} {each_day} в {time}.',
+    '<div class="caption">Симферополь · {place_title}</div>',
+    '<h2 id="invitation">Бежим<br>{on_day}?</h2>',
+    'Встречаемся в <strong>{time}</strong>. Открытая пробежка бесплатная.',
+    'Записаться на {accusative_day}</span>',
+    'data-draft="Приду {on_day} в {time}. Где встречаемся {meeting_point}?"',
+    '<span data-free-slot><strong>{short_title}, {time}</strong>{place_title}</span>',
     'В неделе: среда (темповая или интервалы, 19:00), пятница (ОФП для бегунов, без бега, 19:00), {day} (открытая пробежка {meeting_point}, {time}, всегда бесплатно), воскресенье (длинная пробежка 20+ км, 09:00). {rest_days} — дни отдыха.',
     'Этот парк — исторически главная площадка для стартов и сборов клуба. Теперь бесплатная открытая пробежка проходит по {plural_day} в {time} {meeting_point}.',
     '4 тренировки в неделю — среда, пятница (ОФП, без бега), {day}, воскресенье. {rest_days} — дни отдыха',
@@ -85,6 +92,8 @@ def schedule_values(free_run: dict) -> dict[str, str]:
         'schema_day': free_run['dayOfWeek'], 'rest_days': rest.capitalize(),
         'time': free_run['time'], 'place': free_run['place'],
         'meeting_point': free_run['meeting_point'],
+        'place_title': free_run['place'][0].upper() + free_run['place'][1:],
+        'short_title': short.capitalize(), 'accusative_day': on_day.split(' ', 1)[1],
     }
 
 
@@ -130,7 +139,7 @@ def binding_pattern(template: str) -> str:
     weekday_fields = {
         'day': 0, 'day_title': 0, 'on_day': 1, 'on_day_title': 1,
         'each_day': 2, 'each_day_title': 2, 'plural_day': 3,
-        'prepositional_days': 4, 'short_day': 5,
+        'prepositional_days': 4, 'short_day': 5, 'short_title': 5, 'accusative_day': 1,
     }
     parts = []
     for literal, field, _, _ in Formatter().parse(template):
@@ -138,14 +147,16 @@ def binding_pattern(template: str) -> str:
         if field:
             if field in weekday_fields:
                 forms = [values[weekday_fields[field]] for values in WEEKDAYS.values()]
-                if field.endswith('_title'):
+                if field == 'accusative_day':
+                    forms = [value.split(' ', 1)[1] for value in forms]
+                elif field.endswith('_title'):
                     forms = [value.capitalize() for value in forms]
                 parts.append('(?:' + '|'.join(re.escape(value) for value in forms) + ')')
             elif field == 'schema_day':
                 parts.append('(?:' + '|'.join(WEEKDAYS) + ')')
             elif field == 'time':
                 parts.append(r'\d{2}:\d{2}')
-            elif field in ('place', 'meeting_point'):
+            elif field in ('place', 'meeting_point', 'place_title'):
                 parts.append(r'[^<>"\r\n.,;()]{1,100}')
             else:
                 parts.append(r'[^<>"\r\n]{1,100}?')
