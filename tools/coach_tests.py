@@ -14,8 +14,9 @@ class CoachTests(unittest.TestCase):
         cls.browser = pw.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
 
-    def visit(self, width=390, height=844, fragment='', first_visit=False):
-        page = self.browser.new_page(viewport={'width': width, 'height': height})
+    def visit(self, width=390, height=844, fragment='', first_visit=False, mobile=False):
+        page = self.browser.new_page(viewport={'width': width, 'height': height},
+                                     is_mobile=mobile, has_touch=mobile)
         self.addCleanup(page.close)
         page.set_default_timeout(6000)
         missing = set()
@@ -83,6 +84,30 @@ class CoachTests(unittest.TestCase):
                             for name, (start, _) in frames.items() if name != '000.webp'))
         self.assertEqual({p.name for p in (ROOT / 'assets/trener/run').glob('*.webp')},
                          {f'{i:03}.webp' for i in range(116)})
+
+    def test_mobile_swipe_stops_on_exact_frame(self):
+        page = self.visit(mobile=True)
+        page.evaluate("""() => Object.defineProperty(navigator, 'connection', {
+            configurable: true, value: {downlink: 1.6, rtt: 150, saveData: false}
+        })""")
+        for target in (68, 23, 115, 0):
+            page.evaluate("""async target => {
+                const stage = document.querySelector('#film-stage');
+                const from = scrollY, to = stage.offsetHeight * 1.85 * target / 115;
+                for (let i = 1; i <= 12; i++) {
+                    await new Promise(requestAnimationFrame);
+                    scrollTo({top: from + (to - from) * i / 12, behavior: 'instant'});
+                }
+            }""", target)
+            page.wait_for_function("""target => {
+                const film = document.querySelector('#film');
+                return Number(film.dataset.frame) === target && film.complete &&
+                    film.naturalWidth === 1792 && film.naturalHeight === 1008;
+            }""", arg=target)
+            self.assertTrue(page.locator('#film').get_attribute('src').endswith(f'/{target:03}.webp'))
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_selector('#coach:not(.pinned)')
+        self.assertEqual(page.locator('#film').get_attribute('data-frame'), '0')
 
     def test_landscape_menu(self):
         page = self.visit(844, 390)

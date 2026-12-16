@@ -46,12 +46,17 @@ positionBar();
   const landscape=matchMedia('(max-height:578px) and (orientation:landscape)');
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ramp=(x,a,b)=>clamp((x-a)/(b-a));
+  const frameAt=t=>Math.round((imgs.length-1)*ramp(t,0,1.85));
   const smooth=x=>x*x*(3-2*x);
   let frame=0,scene=-1,queued=false,height=1,stickyTop=79,pinned=false,selected=null;
   let startAt=0,finishAt=0,lastAt=0;
   // Подгружаем ближайшие кадры и меняем изображение после декодирования.
   const cache=new Map(), failures=new Set();
   let shown=0, inflight=0, direction=1;
+  const touch=matchMedia('(pointer:coarse)');
+  let velocity=0, lastMove=0, lastRequest=0;
+  // Время передачи одного WebP (в среднем 53 КБ). Уточняем по реальным загрузкам.
+  let transfer=0;
   // Сначала отдаём канал первому кадру. На ошибке тоже продолжаем загрузку.
   let posterReady=film.complete;
   if(!posterReady){
@@ -65,33 +70,59 @@ positionBar();
     film.addEventListener('error',startBuffer);
   }
   film.dataset.frame='0';
-  function showDecoded(index){
-    if(index===shown)return;
-    const entry=cache.get(index);
-    if(!entry?.ready||Math.abs(frame-index)>=Math.abs(frame-shown))return;
-    shown=index;
-    film.src=imgs[index];
-    film.dataset.frame=String(index);
+  function showDecoded(){
+    let best=shown;
+    for(const [index,entry] of cache){
+      if(!entry.ready||(index-frame)*direction>0)continue;
+      if(Math.abs(frame-index)<Math.abs(frame-best))best=index;
+    }
+    if(best===shown)return;
+    shown=best;
+    film.src=imgs[best];
+    film.dataset.frame=String(best);
   }
   function fillBuffer(){
     if(!pinned||!posterReady)return;
-    const ahead=navigator.connection?.saveData ? 1 : 4;
+    const net=navigator.connection;
+    const ahead=net?.saveData ? 1 : 4;
+    const cost=transfer||Math.min(400,430/(net?.downlink||5));
+    const latency=net?.rtt||75;
+    const speed=velocity*direction;
+    const now=performance.now();
+    const stopped=touch.matches&&(!velocity||now-lastMove>=60);
+    const fast=touch.matches&&!stopped&&!net?.saveData&&speed*cost>1.3;
+    const slow=cost>100;
+    const limit=fast ? (slow ? 2 : 4) : 5;
+    const lead=fast ? Math.min(32,Math.round(speed*(latency+cost*(slow ? 1.15 : 2.8)))) : ahead;
+    const target=stopped ? frameAt(destination) : frame;
     for(const [index,entry] of cache){
-      if(entry.ready&&((index-frame)*direction < -2||Math.abs(index-frame)>ahead))cache.delete(index);
+      if(entry.ready&&((index-target)*direction < -2||Math.abs(index-target)>lead))cache.delete(index);
     }
-    for(let i=0;i<=ahead&&inflight<5;i++){
-      const index=frame+direction*i;
+    // При быстром свайпе запрашиваем кадры на момент их ожидаемой готовности.
+    if(fast&&inflight&&now-lastRequest<cost*(slow ? .95 : .53))return;
+    const start=fast ? lead : 0;
+    // После остановки не делим канал с соседями до показа точного кадра.
+    const end=stopped&&target!==shown&&!failures.has(target) ? 0 : lead;
+    for(let i=start;i<=end&&inflight<limit;i++){
+      const index=Math.max(0,Math.min(imgs.length-1,target+direction*i));
       if(index<0||index>=imgs.length||index===shown||cache.has(index)||failures.has(index))continue;
       const pic=new Image();
       const entry={pic,ready:false};
       cache.set(index,entry);
       inflight++;
       pic.decoding='async';
-      pic.fetchPriority=i===0?'high':'low';
+      pic.fetchPriority=i===0||fast?'high':'low';
+      const sent=performance.now();
+      if(fast)lastRequest=sent;
       pic.src=imgs[index];
       pic.decode().then(()=>{
+        const elapsed=performance.now()-sent;
+        if(!net?.downlink&&elapsed>latency+20){
+          const estimate=Math.min(400,elapsed/(fast ? limit : ahead));
+          transfer=transfer ? transfer*.75+estimate*.25 : estimate;
+        }
         entry.ready=true;
-        if(pinned)showDecoded(index);
+        if(pinned)showDecoded();
       }).catch(()=>{
         cache.delete(index);
         failures.add(index);
@@ -112,7 +143,7 @@ positionBar();
     }
     if(index!==frame)direction=Math.sign(index-frame);
     frame=index;
-    showDecoded(index);
+    showDecoded();
     fillBuffer();
   }
   const stories=[
@@ -235,18 +266,28 @@ positionBar();
     const mag=Math.abs(gap);
     const step=Math.min(mag*(1-Math.exp(-dt/54)),dt*(.0011+.005*Math.max(0,mag-.13)));
     cursor+=Math.sign(gap)*step;
-    if(Math.abs(destination-cursor)<.004)cursor=destination;
-    paint(Math.round((imgs.length-1)*ramp(cursor,0,1.85)));
+    if(Math.abs(destination-cursor)<.004){
+      cursor=destination;
+      velocity=0;
+    }
+    paint(frameAt(cursor));
     compose(cursor);
     if(cursor===destination){stamp=0;return;}
     raf=requestAnimationFrame(follow);
   }
   function track(t){
+    if(t!==destination){
+      const now=performance.now(),dt=now-lastMove;
+      const rate=(t-destination)*(imgs.length-1)/(1.85*Math.max(8,dt));
+      velocity=dt>120 ? 0 : velocity*rate<=0 ? rate : .7*velocity+.3*rate;
+      lastMove=now;
+    }
     destination=t;
     if(t>=1.97||cursor>2.05){
       endMotion();
+      velocity=0;
       cursor=t;
-      paint(Math.round((imgs.length-1)*ramp(t,0,1.85)));
+      paint(frameAt(t));
       compose(t);
       return;
     }
