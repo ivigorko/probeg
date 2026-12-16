@@ -1289,12 +1289,13 @@
        ========================================================= */
     @media (max-width: 760px) {
       .blog-hero h1 {
-        font-size: clamp(1.9rem, 8vw, 3rem);
+        font-size: clamp(1.375rem, 7.1vw, 3rem);
         line-height: 1;
         overflow-wrap: anywhere;
-        word-break: break-word;
-        hyphens: auto;
+        word-break: normal;
+        hyphens: manual;
       }
+      .blog-hero h1 span, .blog-hero h1 em { display: inline-block; }
       .post-header h2 {
         font-size: clamp(1.5rem, 6vw, 2.2rem);
         line-height: 1.1;
@@ -1310,7 +1311,6 @@
       .post-cover-glyph { font-size: 9rem; }
     }
     @media (max-width: 480px) {
-      .blog-hero h1 { font-size: 2rem; }
       .post-cover-glyph { font-size: 7rem; }
     }
 </style>
@@ -1456,7 +1456,7 @@
 <header class="blog-hero">
   <div class="wrap blog-hero-inner">
     <span class="eyebrow on-pink">Блог ПРОБег · Старт</span>
-    <h1>Тренер по бегу в Симферополе: <em>5 мифов</em>, которые мешают начать</h1>
+    <h1>Тренер по бегу <span>в Симферополе:</span> <em>5 мифов</em>, которые мешают начать</h1>
     <p>Можно ли начать бегать самостоятельно? Разбираем, когда полезен тренер, зачем чередовать бег и шаг и как проходит первая тренировка в Симферополе.</p>
   </div>
 </header>
