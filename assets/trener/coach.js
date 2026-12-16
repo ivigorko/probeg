@@ -252,10 +252,17 @@ positionBar();
     }
     if(!raf)raf=requestAnimationFrame(follow);
   }
+  let overlap=0;
   function draw(){
     queued=false;
     if(!pinned)return;
     const y=scrollY-startAt;
+    // Пока шапка на экране, постепенно раскрываем фон под ней.
+    const cover=Math.min(stickyTop,Math.max(0,Math.round(y)));
+    if(cover!==overlap){
+      overlap=cover;
+      stage.style.setProperty('--overlap',cover+'px');
+    }
     const t=Math.max(0,y/height);
     track(t);
     const prog=t<1.66? .015+.235*ramp(t,0,1.66):t<2.82?.25+.25*ramp(t,1.66,2.82):t<3.96?.5+.25*ramp(t,2.82,3.96):.75+.25*ramp(t,3.96,4.7);

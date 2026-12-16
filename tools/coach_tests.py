@@ -44,6 +44,33 @@ class CoachTests(unittest.TestCase):
                 page.locator('#cookieReject').click()
                 self.assertEqual(page.evaluate('typeof window.ym'), 'undefined')
 
+    def test_scroll_menu_and_film(self):
+        page = self.visit()
+        nav = page.locator('nav.nav')
+        stage = page.locator('#film-stage')
+        height = stage.bounding_box()['height']
+
+        def scroll(y):
+            page.evaluate("y => window.scrollTo({top: y, behavior: 'instant'})", y)
+            page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+
+        scroll(240)
+        self.assertLessEqual(nav.bounding_box()['y'] + nav.bounding_box()['height'], 0)
+        self.assertTrue(page.evaluate("!!document.elementFromPoint(innerWidth / 2, 10).closest('.shot')"))
+        self.assertEqual(stage.bounding_box()['height'], height)
+        scroll(237)
+        self.assertLess(nav.bounding_box()['y'], 0)
+        scroll(225)
+        self.assertEqual(nav.bounding_box()['y'], 0)
+        page.locator('#burger').click()
+        scroll(300)
+        self.assertEqual(nav.bounding_box()['y'], 0)
+        page.locator('#burger').click()
+        scroll(400)
+        self.assertLess(nav.bounding_box()['y'], 0)
+        nav.locator('a').first.focus()
+        self.assertEqual(nav.bounding_box()['y'], 0)
+
     def test_animation_starts_with_poster_and_four_frames(self):
         page = self.visit()
         page.wait_for_load_state('networkidle')
