@@ -102,8 +102,8 @@ def schedule_values(free_run: dict) -> dict[str, str]:
     }
 
 
-def load_config() -> dict:
-    config = json.loads(CONFIG_PATH.read_text(encoding='utf-8'))
+def load_config(path=None) -> dict:
+    config = json.loads((path or CONFIG_PATH).read_text(encoding='utf-8'))
     free_run = config.get('free_run', {})
     if free_run.get('dayOfWeek') not in WEEKDAYS:
         raise ValueError('Некорректный день бесплатной пробежки')

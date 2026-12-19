@@ -33,7 +33,7 @@ a[href^="tel:"]:focus-visible {
   .nav-phone { background: var(--paper); border: 1px solid var(--magenta-soft); }
 }
 @media (min-width: 861px) and (max-width: 1000px) {
-  .nav .nav-links { gap: 12px; font-size: .86rem; }
+  .nav .nav-links { gap: 12px; font-size: .86rem; white-space: nowrap; }
   .nav .nav-right { gap: 8px; }
   .nav .nav-cta { padding-inline: 14px; }
   .nav .nav-logo img { height: 45px; }

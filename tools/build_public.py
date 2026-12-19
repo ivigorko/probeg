@@ -3,6 +3,11 @@ import argparse
 import shutil
 from pathlib import Path
 
+if __package__:
+    from .site_chrome import render_file
+else:
+    from site_chrome import render_file
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ('index.html', 'blog.html', 'privacy-policy.html', 'terms.html', '404.html',
          'trener-po-begu/index.html')
@@ -25,16 +30,19 @@ def public_files(root=ROOT):
         yield path.relative_to(root)
 
 
-def build(destination):
+def build(destination, root=ROOT):
     destination = destination.resolve()
-    if destination.is_relative_to(ROOT):
+    if destination.is_relative_to(root):
         raise ValueError('Choose a new directory outside the repository')
-    files = list(public_files())
+    files = list(public_files(root))
     destination.mkdir(parents=True, exist_ok=False)
     for relative in files:
         output = destination / relative
         output.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copyfile(ROOT / relative, output)
+        if relative.suffix == '.html':
+            output.write_bytes(render_file(root / relative, root).encode('utf-8'))
+        else:
+            shutil.copyfile(root / relative, output)
     return len(files)
 
 

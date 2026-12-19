@@ -14,7 +14,7 @@ from schedule_common import (
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Синхронизировать день, время и место бесплатной пробежки во всех HTML-файлах."
+        description="Синхронизировать расписание в исходных страницах; общий подвал получает его при сборке."
     )
     parser.add_argument(
         "--dry-run",

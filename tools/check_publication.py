@@ -6,6 +6,11 @@ from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+
+if __package__:
+    from .site_chrome import render_file
+else:
+    from site_chrome import render_file
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
@@ -65,8 +70,8 @@ class Document(HTMLParser):
         self.stack[-1].content.append(data)
 
 
-def read(path):
-    return Document(path.read_text(encoding='utf-8')).root
+def read(path, root=ROOT):
+    return Document(render_file(path, root)).root
 
 
 def local_target(root, page, url):
@@ -114,8 +119,8 @@ def validate(root=ROOT):
 
     if not all((root / name).is_file() for name in ['index.html', 'blog/index.html', 'sitemap.xml']):
         return ['Отсутствует index.html, blog/index.html или sitemap.xml']
-    home = read(root / 'index.html')
-    blog = read(root / 'blog/index.html')
+    home = read(root / 'index.html', root)
+    blog = read(root / 'blog/index.html', root)
     home_section = require('index.html', home, id='blog')
     blog_main = require('blog/index.html', blog, tag='main')
     blog_grid = require('blog/index.html', blog_main, id='blog-posts') if blog_main else None
@@ -173,7 +178,7 @@ def validate(root=ROOT):
     published = {}
     for path in article_paths:
         page = path.relative_to(root).as_posix()
-        dom = read(path)
+        dom = read(path, root)
         require(page, dom, tag='nav', cls='nav')
         require(page, dom, cls='mobile-menu')
         require(page, dom, tag='footer')

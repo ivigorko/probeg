@@ -13,6 +13,8 @@ import re
 import sys
 from pathlib import Path
 
+from tools.site_chrome import render_file
+
 # Force UTF-8 output (PowerShell по умолчанию cp1251)
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
@@ -40,7 +42,7 @@ def ok(msg):
 # Test 1: cookie gate на главной и в блоге
 print('\n=== [1] Cookie consent gate (152-ФЗ) ===')
 for fname in ['index.html', 'blog/index.html']:
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     print(f'\n[{fname}]')
     script = (ROOT / 'assets/consent.js').read_text(encoding='utf-8')
     if (len(re.findall(r'src="/?assets/consent\.js"', html)) == 1
@@ -56,7 +58,7 @@ for fname in ['index.html', 'blog/index.html']:
 # Test 2: новые страницы
 print('\n=== [2] Privacy policy & Terms ===')
 for fname in ['privacy-policy.html', 'terms.html']:
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     print(f'\n[{fname}]')
     if 'Политика конфиденциальности' in html or 'Публичная оферта' in html:
         ok('title содержит ключевое слово')
@@ -77,7 +79,7 @@ for fname in ['privacy-policy.html', 'terms.html']:
 # Test 3: JSON-LD (только для index.html — у новых страниц его нет)
 print('\n=== [3] JSON-LD ===')
 for fname in ['index.html', 'privacy-policy.html', 'terms.html']:
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     blocks = re.findall(r'(?s)<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', html)
     print(f'\n[{fname}] blocks={len(blocks)}')
     for i, b in enumerate(blocks):
@@ -98,7 +100,7 @@ for fname in PAGES:
     if not (ROOT / fname).exists():
         warn(f'файл не найден: {fname}')
         continue
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     refs = set()
     for m in re.finditer(r'href="([^"#]+\.html)(?:#[^"]*)?"', html):
         target = m.group(1)
@@ -117,7 +119,7 @@ print('\n=== [5] Footer — реквизиты и правовые ссылки 
 for fname in ['index.html', 'blog/index.html', 'privacy-policy.html', 'terms.html']:
     if not (ROOT / fname).exists():
         continue
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     print(f'\n[{fname}]')
     if 'terms.html' in html:
         ok('есть ссылка на оферту')
@@ -136,7 +138,7 @@ for fname in ['index.html', 'blog/index.html', 'privacy-policy.html', 'terms.htm
 # Test 6: дисклеймер
 print('\n=== [6] Медицинский дисклеймер ===')
 for fname, label in [('index.html', 'pricing-секция'), ('blog/index.html', 'footer-disclaimer')]:
-    html = (ROOT / fname).read_text(encoding='utf-8')
+    html = render_file(ROOT / fname)
     if 'противопоказан' in html.lower() or 'проконсультируйтесь' in html.lower() or 'консультац' in html.lower():
         ok(f'[{fname}] ({label}) — дисклеймер про противопоказания')
     else:

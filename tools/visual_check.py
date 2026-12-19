@@ -8,6 +8,11 @@ import subprocess
 import tarfile
 from html import escape
 from pathlib import Path
+
+if __package__:
+    from .site_chrome import render_file
+else:
+    from site_chrome import render_file
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
@@ -75,7 +80,10 @@ def resources(route, root, fonts, missing):
         if target.is_dir():
             target /= "index.html"
         if target.is_relative_to(root) and target.is_file():
-            route.fulfill(path=target)
+            if target.suffix == ".html":
+                route.fulfill(body=render_file(target, root), content_type="text/html; charset=utf-8")
+            else:
+                route.fulfill(path=target)
         else:
             missing.add(url.path)
             route.fulfill(status=404, body="")

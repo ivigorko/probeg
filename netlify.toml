@@ -1,7 +1,7 @@
-# Static site — no build step. Netlify serves the repo root as-is.
+# Optional Netlify build; production uses GitHub Pages.
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = 'stage=$(mktemp -d) && python3 -X utf8 tools/build_public.py "$stage/dist" && test ! -e dist && mv "$stage/dist" dist'
 
 # Nice-to-have security headers for a static site
 [[headers]]

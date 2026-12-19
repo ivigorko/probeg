@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_schedule
 import schedule_common
 from schedule_common import apply_schedule, load_config, read_html
+from site_chrome import render_file
 
 
 def footer(text):
@@ -82,8 +83,28 @@ class ScheduleTests(unittest.TestCase):
                 self.assertEqual(count, len(references))
                 self.assertEqual(updated, apply_schedule(updated, self.free_run)[0])
 
+    def test_shared_schedule_uses_live_config_without_page_registration(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'data').mkdir()
+            (root / 'data/site-chrome.tmpl').write_bytes(
+                (schedule_common.ROOT / 'data/site-chrome.tmpl').read_bytes())
+            config = dict(self.config, free_run=dict(
+                self.free_run, dayOfWeek='Tuesday', effective_from='2026-10-13',
+                time='11:15', place='парк Победы', meeting_point='в парке Победы'))
+            (root / 'data/schedule.json').write_text(json.dumps(config), encoding='utf-8')
+            page = root / 'article.html'
+            page.write_text('<!-- site-chrome:mobile --><!-- site-chrome:footer -->', encoding='utf-8')
+            rendered = render_file(page, root)
+            updated, refs = apply_schedule(rendered, config['free_run'])
+            self.assertEqual(rendered, updated)
+            self.assertEqual(2, len(refs))
+            self.assertIn('ВТ 11:15 — бесплатно', rendered)
+            self.assertIn('ВТ 11:15 · парк Победы', rendered)
+            self.assertNotIn('10:00', rendered)
+
     def test_running_coach_article_keeps_free_run_in_sync(self):
-        article = read_html(schedule_common.ROOT / 'blog/trener-po-begu-simferopol.html')
+        article = render_file(schedule_common.ROOT / 'blog/trener-po-begu-simferopol.html')
         changed = dict(self.free_run, dayOfWeek='Tuesday', time='11:15',
                        place='парк Победы', meeting_point='в парке Победы')
         updated, references = apply_schedule(article, changed)
@@ -93,7 +114,7 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(article, apply_schedule(updated, self.free_run)[0])
 
     def test_coach_free_run_including_booking(self):
-        source = read_html(schedule_common.ROOT / 'trener-po-begu/index.html')
+        source = render_file(schedule_common.ROOT / 'trener-po-begu/index.html')
         changed = dict(self.free_run, dayOfWeek='Tuesday', time='11:15',
                        place='парк Победы', meeting_point='в парке Победы')
         updated, _ = apply_schedule(source, changed)
