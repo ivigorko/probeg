@@ -1,0 +1,1692 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Бег зимой в Симферополе — что надеть и когда не бежать | ПРОБег</title>
+<meta name="description" content="Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда." />
+<meta name="keywords" content="бег зимой в Симферополе, одежда для бега зимой, бег в дождь, гололёд" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;600;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     RESET & TOKENS
+     ========================================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+  :root {
+    /* Brand palette - extracted from the ПРОБег logo */
+    --magenta:      #EC1E76;   /* logo primary */
+    --magenta-deep: #B9145C;   /* hover / depth */
+    --magenta-soft: #FFD5E8;   /* pale wash */
+    --cream:        #FFF7F2;   /* warm background */
+    --cream-deep:   #FBEBE0;   /* subtle shift */
+    --ink:          #1A0A14;   /* near-black with warm undertone */
+    --ink-muted:    #6B4258;
+    --ink-faint:    #A38296;
+    --paper:        #FFFFFF;
+
+    /* Type scale */
+    --fs-hero:   clamp(3.5rem, 11vw, 10.5rem);
+    --fs-h2:     clamp(2rem, 5vw, 4rem);
+    --fs-h3:     clamp(1.4rem, 2.6vw, 2.1rem);
+    --fs-kicker: 0.78rem;
+    --fs-body:   1.0625rem;
+    --leading:   1.55;
+
+    /* Layout */
+    --maxw: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --space-section: clamp(72px, 9vw, 144px);
+
+    --radius: 4px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection { background: var(--magenta); color: var(--paper); }
+
+  /* =========================================================
+     UTILITY
+     ========================================================= */
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-kicker);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px; height: 1.5px;
+    background: currentColor;
+    display: inline-block;
+  }
+  .eyebrow.on-pink { color: var(--paper); }
+  .eyebrow.on-pink::before { background: var(--paper); }
+  .eyebrow.on-cream { color: var(--magenta-deep); }
+  .eyebrow.on-cream::before { background: var(--magenta-deep); }
+
+  /* =========================================================
+     NAV
+     ========================================================= */
+  .nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,247,242,0.82);
+    border-bottom: 1px solid var(--magenta-soft);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; padding-bottom: 12px; color: var(--ink);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo img { height: 54px; width: auto; display: block; }
+  .nav-logo .nav-wordmark {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.2rem);
+    font-size: 0.95rem; font-weight: 600; color: var(--ink);
+  }
+  .nav-links a { position: relative; padding: 6px 0; transition: color 0.18s ease; }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+    background: var(--magenta); transition: width 0.22s var(--ease);
+  }
+  .nav-links a:hover { color: var(--magenta); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--magenta); }
+  .nav-links a.active::after { width: 100%; }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-cta {
+    background: var(--magenta); color: var(--paper);
+    padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: var(--magenta-deep); }
+  .nav-burger {
+    display: none; width: 42px; height: 42px; border-radius: 12px;
+    border: 1px solid var(--magenta-soft); background: var(--paper);
+    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+  }
+  .nav-burger span { width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s var(--ease), opacity 0.2s ease; }
+  body.menu-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.menu-open .nav-burger span:nth-child(2) { opacity: 0; }
+  body.menu-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile menu panel */
+  .mobile-menu {
+    position: fixed; inset: 0; top: 0; z-index: 55;
+    background: var(--magenta); color: var(--paper);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: var(--gutter);
+    transform: translateY(-100%); transition: transform 0.4s var(--ease);
+    visibility: hidden;
+  }
+  body.menu-open .mobile-menu { transform: translateY(0); visibility: visible; }
+  .mobile-menu a { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(2rem, 9vw, 3.4rem); letter-spacing: -0.03em; padding: 0.35rem 0; line-height: 1.05; }
+  .mobile-menu a:active { color: var(--magenta-soft); }
+  .mobile-menu .mm-foot { margin-top: 2.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; letter-spacing: 0.08em; opacity: 0.9; }
+
+  @media (max-width: 860px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-burger { display: inline-flex; }
+  }
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  .hero {
+    background: var(--magenta);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(48px, 8vw, 96px);
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Soft inner glow / texture */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(185,20,92,0.6), transparent 55%);
+    pointer-events: none;
+  }
+  /* Subtle grain */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.5; mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .hero-top {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .hero-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    display: inline-flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-kicker::before {
+    content: ''; width: 36px; height: 1px; background: var(--paper);
+    display: inline-block;
+  }
+
+  .hero-headline {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-hero);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    display: grid;
+    gap: 0.02em;
+  }
+  .hero-headline span {
+    display: block;
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-headline span:nth-child(1) { animation-delay: 0.05s; }
+  .hero-headline span:nth-child(2) { animation-delay: 0.18s; }
+  .hero-headline span:nth-child(3) { animation-delay: 0.31s; }
+  .hero-headline .accent-italic {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-bottom {
+    position: relative; z-index: 2;
+    margin-top: clamp(2rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+  }
+  .hero-copy {
+    max-width: 38ch;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.92);
+  }
+  .hero-meta {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 760px) {
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero { min-height: 80vh; }
+  }
+
+  /* =========================================================
+     YANA / ABOUT
+     ========================================================= */
+  .yana {
+    background: var(--magenta);
+    color: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    position: relative;
+    overflow: hidden;
+  }
+  .yana::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255,255,255,0.1), transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(0,0,0,0.15), transparent 50%);
+    pointer-events: none;
+  }
+
+  .yana-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  @media (max-width: 860px) { .yana-grid { grid-template-columns: 1fr; } }
+
+  .yana-photo-wrap {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .yana-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 50% / 28%;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.35),
+      0 0 0 8px rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
+  }
+  .yana-sticker {
+    position: absolute;
+    background: var(--paper);
+    color: var(--magenta-deep);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    z-index: 2;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  a.yana-sticker:hover { transform: scale(1.05) rotate(0deg); background: var(--magenta-soft); }
+  a.yana-sticker.top:hover { transform: scale(1.05) rotate(2deg); }
+  a.yana-sticker.bottom:hover { transform: scale(1.05) rotate(-2deg); }
+  .yana-sticker.top {
+    top: 6%; right: -4%;
+    transform: rotate(8deg);
+  }
+  .yana-sticker.bottom {
+    bottom: 8%; left: -6%;
+    transform: rotate(-6deg);
+  }
+  @media (max-width: 540px) {
+    .yana-sticker.top { right: 0; }
+    .yana-sticker.bottom { left: 0; }
+  }
+
+  .yana-text h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 1.2rem 0 1.5rem;
+  }
+  .yana-text h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+  .yana-quote {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    margin-bottom: 1.5rem;
+    max-width: 38ch;
+  }
+  .yana-bio {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+
+  .yana-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 1.5rem;
+    max-width: 460px;
+  }
+  .yana-stats div {
+    border-left: 2px solid var(--paper);
+    padding-left: 14px;
+  }
+  .yana-stats strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .yana-stats span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* =========================================================
+     SCHEDULE / LEVELS
+     ========================================================= */
+  .schedule {
+    background: var(--cream);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+  .schedule-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (max-width: 760px) { .schedule-head { grid-template-columns: 1fr; align-items: start; } }
+
+  .schedule-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-top: 1rem;
+  }
+  .schedule-head h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta);
+  }
+  .schedule-head p {
+    color: var(--ink-muted);
+    max-width: 36ch;
+    font-size: 1.05rem;
+  }
+
+  .schedule-cta {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: var(--magenta);
+    color: var(--paper);
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .schedule-cta:hover { transform: translateY(-2px); background: var(--magenta-deep); }
+  .schedule-cta .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--paper);
+    display: inline-block;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 880px) { .schedule-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .schedule-grid { grid-template-columns: 1fr; } }
+
+  .day-card {
+    background: var(--paper);
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    display: flex; flex-direction: column;
+    gap: 0.6rem;
+    min-height: 260px;
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .day-card:hover { background: #FFF0F5; }
+  .day-card.is-feature {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .day-card.is-feature:hover { background: var(--magenta-deep); }
+
+  .day-card .day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .day-card .day-name {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .day-card .day-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .day-card .day-what {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin-top: 0.4rem;
+  }
+  .day-card .day-tag {
+    margin-top: auto;
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 9px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.85;
+  }
+
+  .levels {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 760px) { .levels { grid-template-columns: 1fr; } }
+
+  .level-card {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .level-card .lvl-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--magenta-deep);
+  }
+  .level-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+  }
+  .level-card p {
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     PRICING
+     ========================================================= */
+  .pricing {
+    background: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    border-top: 1px solid var(--magenta-soft);
+  }
+  .pricing-head {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    max-width: 900px;
+  }
+  .pricing-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 1rem 0 1rem;
+  }
+  .pricing-head h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta);
+  }
+  .pricing-head p {
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    max-width: 50ch;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (min-width: 1000px) {
+    .pricing-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 760px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  .price-card {
+    background: var(--paper);
+    padding: clamp(1.6rem, 3vw, 2.4rem);
+    display: flex; flex-direction: column; gap: 0.6rem;
+    min-height: 360px;
+    position: relative;
+  }
+  .price-card.is-feature {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .price-card .p-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .price-card.is-feature .p-num { color: var(--magenta-soft); opacity: 1; }
+  .price-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+  .price-card .p-amount {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .price-card .p-amount small {
+    font-size: 0.4em;
+    font-weight: 500;
+    opacity: 0.7;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+  .price-card .p-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    opacity: 0.85;
+    margin-top: 0.4rem;
+  }
+  .price-card.is-feature .p-desc { opacity: 0.95; }
+  .price-card ul {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 1.2rem;
+    border-top: 1px solid currentColor;
+    border-color: rgba(0,0,0,0.1);
+  }
+  .price-card.is-feature ul { border-color: rgba(255,255,255,0.25); }
+  .price-card ul li {
+    font-size: 0.92rem;
+    padding: 6px 0;
+    display: flex; gap: 0.6rem;
+    align-items: baseline;
+  }
+  .price-card ul li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--magenta);
+  }
+  .price-card.is-feature ul li::before { color: var(--magenta-soft); }
+  .price-card .p-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--magenta-soft);
+    color: var(--magenta-deep);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .price-card.is-feature .p-tag {
+    background: var(--paper);
+    color: var(--magenta-deep);
+  }
+  .price-card .p-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: -0.01em;
+    margin-top: 1.2rem;
+    transition: transform 0.18s ease;
+  }
+  .price-card .p-button:hover { transform: translateY(-2px); }
+  .price-card:not(.is-feature) .p-button {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .price-card:not(.is-feature) .p-button:hover { background: var(--magenta-deep); }
+  .price-card.is-feature .p-button {
+    background: var(--paper);
+    color: var(--magenta-deep);
+  }
+  .price-card.is-feature .p-button:hover { background: var(--magenta-soft); }
+  .price-card .p-button .arrow {
+    font-size: 0.95rem;
+    transition: transform 0.18s ease;
+  }
+  .price-card .p-button:hover .arrow { transform: translateX(3px); }
+  .pricing-note {
+    margin-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* =========================================================
+     BLOG (preview on main page)
+     ========================================================= */
+  .blog {
+    background: var(--cream);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    border-top: 1px solid var(--magenta-soft);
+  }
+  .blog-head {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (max-width: 760px) { .blog-head { grid-template-columns: 1fr; } }
+  .blog-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-top: 1rem;
+  }
+  .blog-head h2 em { font-style: italic; font-weight: 200; color: var(--magenta); }
+  .blog-head p { color: var(--ink-muted); max-width: 40ch; font-size: 1.05rem; }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 1000px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }
+
+  .post-card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px -10px rgba(185,20,92,0.25);
+  }
+  .post-card a { display: block; color: inherit; }
+
+  .post-cover {
+    aspect-ratio: 4 / 3;
+    display: block;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-cover::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .post-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .post-cover-glyph { display: none; }
+  .post-cover-glyph {
+    position: absolute;
+    right: -10px; bottom: -30px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(7rem, 14vw, 12rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(255,255,255,0.18);
+    pointer-events: none;
+  }
+  .cover-3 .post-cover-glyph { color: rgba(255,255,255,0.35); }
+  .post-cover-glyph small {
+    font-size: 0.4em; font-weight: 200; font-style: normal;
+  }
+
+  .post-tag {
+    position: relative;
+    background: rgba(255,255,255,0.95);
+    color: var(--magenta-deep);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .post-body { padding: 1.4rem 1.5rem 1.6rem; }
+  .post-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 0.7rem;
+  }
+  .post-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.6rem;
+  }
+  .post-excerpt {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .post-cta {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--magenta-deep);
+    letter-spacing: -0.01em;
+  }
+  .post-cta .arrow { transition: transform 0.18s ease; }
+  .post-card:hover .post-cta .arrow { transform: translateX(4px); }
+
+  .blog-footer {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex; justify-content: center;
+  }
+  .blog-all {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--magenta);
+    color: var(--paper);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .blog-all:hover { transform: translateY(-2px); background: var(--magenta-deep); }
+
+  /* =========================================================
+     CTA / FOOTER
+     ========================================================= */
+  .cta {
+    background: var(--magenta);
+    color: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12), transparent 50%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  @media (max-width: 860px) { .cta-inner { grid-template-columns: 1fr; align-items: start; } }
+
+  .cta h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 1.2rem 0 0;
+  }
+  .cta h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+
+  .cta-contacts {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 1.5rem;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .contact-row label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.75;
+  }
+  .contact-row .val {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .contact-row .val:hover { opacity: 0.8; }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center; gap: 0.8rem;
+    background: var(--paper);
+    color: var(--magenta-deep);
+    padding: 18px 32px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s ease, background 0.2s ease;
+    margin-top: 1.5rem;
+  }
+  .cta-button:hover {
+    transform: translateY(-2px);
+    background: var(--magenta-soft);
+  }
+  .cta-button .arrow {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: var(--paper);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+  }
+  .cta-button:hover .arrow { transform: translateX(3px); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: clamp(2.6rem, 5vw, 4rem) 0 2rem; }
+    /* === Sync with index.html etalon (cycle-task 19.07.2026) === */
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-bottom: 2.4rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+@media (max-width: 760px){ .footer-top { grid-template-columns: 1fr; gap: 1.6rem; } }
+
+  /* =========================================================
+     FADE-IN
+     ========================================================= */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero-headline span { opacity: 1; transform: none; }
+  }
+
+  /* === Footer/Cookie sync (19.07.2026) === */
+  .footer-brand { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--paper); letter-spacing: -0.01em; }
+  .footer-brand + p { margin-top: 0.7rem; max-width: 34ch; font-size: 0.95rem; line-height: 1.55; }
+  .footer-col h4 { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--magenta-soft); margin-bottom: 1rem; }
+  .footer-col a { display: block; padding: 4px 0; font-size: 0.95rem; color: rgba(255,255,255,0.72); transition: color 0.18s ease; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.55); }
+  .footer-disclaimer { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.5; margin-top: 0.8rem; max-width: 36ch; }
+  .footer-disclaimer a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
+  .footer-disclaimer a:hover { color: var(--paper); }
+  .footer-reqs { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+  .footer-reqs .age-mark { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.75); }
+  .footer-legal { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.88rem; }
+  .footer-legal a, .footer-legal .footer-link-btn { color: rgba(255,255,255,0.85); border-bottom: 1px dashed rgba(255,255,255,0.3); background: none; padding: 0; font-family: 'Manrope', system-ui, sans-serif; font-size: 0.88rem; cursor: pointer; }
+  .footer-legal a:hover, .footer-legal .footer-link-btn:hover { color: var(--paper); border-color: var(--paper); }
+  .footer-copy { display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.4rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .cookie-banner {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
+    max-width: 760px; margin: 0 auto;
+    background: var(--ink); color: var(--paper);
+    border-radius: 14px; padding: 1.1rem 1.3rem;
+    box-shadow: 0 18px 50px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(236,30,118,0.3);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    transform: translateY(160%); transition: transform 0.4s var(--ease);
+    font-size: 0.92rem; line-height: 1.45;
+  }
+  .cookie-banner.show { transform: translateY(0); }
+  .cookie-banner .cookie-text { flex: 1 1 280px; }
+  .cookie-banner .cookie-text strong { display: block; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--magenta-soft); }
+  .cookie-banner .cookie-text a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
+  .cookie-banner .cookie-text a:hover { color: var(--paper); }
+  .cookie-banner .cookie-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .cookie-banner .cookie-btn {
+    padding: 9px 18px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.82rem;
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .cookie-banner .cookie-btn:hover { transform: translateY(-1px); }
+  .cookie-banner .cookie-accept { background: var(--magenta); color: var(--paper); }
+  .cookie-banner .cookie-accept:hover { background: var(--magenta-deep); }
+  .cookie-banner .cookie-reject { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,0.3); }
+  .cookie-banner .cookie-reject:hover { border-color: var(--paper); }
+
+.footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+.cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+.cookie-banner .cookie-actions { width: 100%; }
+.cookie-banner .cookie-btn { flex: 1; }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+
+  /* =========================================================
+       BLOG PAGE STYLES (index + individual posts)
+       ========================================================= */
+    .blog-hero {
+      background: var(--magenta);
+      color: var(--paper);
+      padding-top: clamp(72px, 9vw, 128px);
+      padding-bottom: clamp(48px, 7vw, 96px);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.12), transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(0,0,0,0.15), transparent 55%);
+      pointer-events: none;
+    }
+    .blog-hero-inner { position: relative; z-index: 1; }
+    .blog-hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 7.5vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 1.2rem 0 1.5rem;
+      text-transform: uppercase;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+    .blog-hero h1 em { font-style: italic; font-weight: 200; color: var(--magenta-soft); }
+    .blog-hero p {
+      max-width: 56ch;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+
+    .blog-list { background: var(--cream); padding-top: var(--space-section); padding-bottom: var(--space-section); }
+    .blog-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--magenta-deep);
+      margin-bottom: 2.5rem;
+    }
+    .blog-back:hover { color: var(--magenta); }
+
+    .post {
+      background: var(--paper);
+      border-radius: var(--radius);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      overflow: hidden;
+      scroll-margin-top: 120px;
+    }
+    .post-cover.post-hero-cover {
+      aspect-ratio: 16 / 9;
+      display: block;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-cover::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      opacity: 0.6; mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .post-cover-glyph {
+      position: absolute;
+      right: -10px; bottom: -50px;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: clamp(10rem, 22vw, 18rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.18);
+      pointer-events: none;
+    }
+    .cover-3 .post-cover-glyph { color: rgba(255,255,255,0.35); }
+
+    .post-cover-tag {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 1.4rem;
+      z-index: 2;
+      background: rgba(255,255,255,0.96);
+      color: var(--magenta-deep);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .post-intro .post-cover-tag { top: 1.4rem; bottom: auto; }
+    .post-header { padding: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 0; }
+    .post-intro { display: grid; align-items: center; }
+    .post-intro .post-date { color: var(--ink-muted); letter-spacing: 0.06em; }
+    @media (min-width: 860px) {
+      .post-intro { grid-template-columns: 1fr 1fr; background: var(--cream-deep); }
+      .post-intro .post-header { padding: clamp(1.35rem, 3vw, 2.5rem); }
+    }
+    .post > .post-body { max-width: 49rem; }
+    .post > .post-body h3[id] { scroll-margin-top: 100px; }
+    .post > .post-body img { width: 100%; height: auto; margin: 1.3rem 0; border-radius: var(--radius); }
+    .post > .post-body h3 { line-height: 1.35; text-wrap: pretty; }
+    .post > .post-body h4 { margin: 1.35rem 0 0.35rem; font-size: 1.1rem; }
+    .post > .post-body a { color: var(--magenta-deep); text-decoration: underline; text-underline-offset: 0.18em; }
+    .post > .post-body a:hover { color: var(--ink); }
+    .post > .post-body blockquote { font: inherit; background: var(--cream); padding: 1rem 1.2rem; }
+    .post > .post-body blockquote p { margin: 0; }
+    .post > .post-share { margin-top: 0; }
+    .post-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      margin-bottom: 1rem;
+    }
+    .post-header h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.55rem, 3vw, 2.55rem);
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+    .post-header h2 em { font-style: italic; font-weight: 200; color: var(--magenta); }
+    .post-dek {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .post-body {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+    .post-body p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+    .post-body p strong { color: var(--ink); font-weight: 700; }
+    .post-body h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      margin: 2rem 0 0.8rem;
+    }
+    .post-body ul, .post-body ol {
+      margin: 0 0 1.5rem 0;
+      padding-left: 1.4rem;
+    }
+    .post-body li {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+    .post-body blockquote {
+      border-left: 3px solid var(--magenta);
+      padding: 0.4rem 0 0.4rem 1.2rem;
+      margin: 1.5rem 0;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: var(--magenta-deep);
+    }
+
+    .post-share {
+      margin-top: 2.5rem;
+      padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--magenta-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .post-share a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--magenta-deep);
+    }
+    .post-share a:hover { color: var(--magenta); }
+
+    .related {
+      margin-top: clamp(3rem, 6vw, 5rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--magenta-soft);
+    }
+    .related-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* =========================================================
+       MOBILE TYPOGRAPHY FIX
+       Long headings were overflowing on phones (e.g. hero h1
+       "Бег в жару: 8 правил тренировок летом в Симферополе"
+       clipped to "...тренирово..."). Reduce sizes + word-wrap.
+       ========================================================= */
+    @media (max-width: 760px) {
+      .blog-hero h1 {
+        font-size: clamp(1.25rem, 7.65vw - 0.27rem, 3rem);
+        line-height: 1;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        hyphens: manual;
+      }
+      .blog-hero h1 span { display: inline-block; }
+      .post-header h2 {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .post-body h3 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .post-body p, .post-body li { font-size: 1.0625rem; }
+      .post-cover-glyph { font-size: 9rem; }
+    }
+    @media (max-width: 480px) {
+      .post-cover-glyph { font-size: 7rem; }
+    }
+
+    .post-intro .post-cover-tag { left: auto; right: 1.4rem; }
+    .winter { width:100%; table-layout:fixed; border-collapse:collapse; font:inherit; font-size:1rem; line-height:1.5; margin:1.5rem 0; }
+    .winter td,.winter th { text-align:left; vertical-align:top; padding:.75rem; overflow-wrap:anywhere; border-bottom:1px solid var(--cream-deep); }
+    .winter th { background:var(--ink); color:white; }
+    .winter td:first-child { font-weight:700; }
+    @media(max-width:760px) {
+      .winter,.winter tbody,.winter tr,.winter td { display:block; width:100%; }
+      .winter tr:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .winter td:first-child { background:var(--ink); color:white; border-radius:.6rem .6rem 0 0; }
+      .winter td:not(:first-child)::before { content:attr(data-label); font-weight:700; display:block; color:var(--magenta-deep); }
+      .winter tr { margin-bottom:1rem; }
+    }
+</style>
+
+
+<meta name="author" content="ПРОБег" />
+<link rel="canonical" href="https://yanaprobeg.ru/blog/beg-zimoy-v-simferopole.html" />
+<meta property="og:title" content="Бег зимой в Симферополе — что надеть и когда перенести пробежку" />
+<meta property="og:description" content="Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://yanaprobeg.ru/blog/beg-zimoy-v-simferopole.html" />
+<meta property="og:image" content="https://yanaprobeg.ru/assets/blog/beg-zimoy-simferopol.webp" />
+<meta property="og:image:alt" content="Бегунья в красной ветровке у развилки в вечернем парке после дождя" />
+<meta property="og:image:width" content="1440" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:image" content="https://yanaprobeg.ru/assets/blog/beg-zimoy-simferopol.webp" />
+<meta name="twitter:image:alt" content="Бегунья в красной ветровке у развилки в вечернем парке после дождя" />
+<meta property="article:modified_time" content="2026-12-19" />
+<meta property="article:published_time" content="2026-12-19" />
+<meta property="article:section" content="Зимой" />
+<meta property="article:author" content="ПРОБег" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Бег зимой в Симферополе — что надеть и когда перенести пробежку" />
+<meta name="twitter:description" content="Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда." />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Бег зимой в Симферополе — что надеть и когда перенести пробежку",
+      "description": "Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "ПРОБег",
+        "url": "https://yanaprobeg.ru/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ПРОБег",
+        "url": "https://yanaprobeg.ru",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://yanaprobeg.ru/assets/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yanaprobeg.ru/blog/beg-zimoy-v-simferopole.html"
+      },
+      "image": "https://yanaprobeg.ru/assets/blog/beg-zimoy-simferopol.webp",
+      "articleSection": "Зимой",
+      "inLanguage": "ru-RU",
+      "keywords": "бег зимой в Симферополе, одежда для бега зимой, бег в дождь, гололёд",
+      "timeRequired": "PT5M"
+    }
+  ]
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/club-phone.css">
+<script src="../assets/consent.js" data-metrika-counter="103646147" defer></script>
+<link rel="stylesheet" href="../assets/nav-scroll.css">
+<script src="../assets/nav-scroll.js" defer></script>
+</head>
+<body>
+
+<!-- =========================== NAV =========================== -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="ПРОБег — на главную">
+      <img src="../assets/logo.png" alt="ПРОБег" width="147" height="54" />
+      <span class="nav-wordmark">ПРОБег</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#schedule">Расписание</a>
+      <a href="../index.html#pricing">Абонементы</a>
+      <a href="../index.html#yana">Тренер</a>
+      <a href="../index.html#faq">Вопросы</a>
+      <a href="../blog.html" class="active">Блог</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+79789470624" aria-label="Позвонить в клуб ПРОБег, +7 978 947-06-24" title="Позвонить в клуб">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2.3 2A18 18 0 0 1 3 5.3 2 2 0 0 1 5 3Z"/>
+        </svg>
+        <span>+7 978 947-06-24</span>
+      </a>
+      <a href="https://vk.com/probeg_simf" target="_blank" rel="noopener" class="nav-cta">
+        ВКонтакте
+      </a>
+      <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html#schedule" data-close>Расписание</a>
+  <a href="../index.html#pricing" data-close>Абонементы</a>
+  <a href="../index.html#yana" data-close>Тренер</a>
+  <a href="../index.html#faq" data-close>Вопросы</a>
+  <a href="../blog.html">Блог</a>
+  <a href="https://vk.com/probeg_simf" target="_blank" rel="noopener">ВКонтакте</a>
+  <div class="mm-foot">Симферополь · Крым · СБ 10:00 — бесплатно</div>
+</div>
+
+<header class="blog-hero">
+  <div class="wrap blog-hero-inner">
+    <span class="eyebrow on-pink">Блог ПРОБег · Зимой</span>
+    <h1>Бег <em>зимой</em> в Симферополе — что надеть и когда перенести пробежку</h1>
+    <p>Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда.</p>
+  </div>
+</header>
+
+<main class="blog-list">
+<div class="wrap">
+  <a href="../blog.html" class="blog-back">К списку статей</a>
+
+  <article class="post" itemscope itemtype="https://schema.org/Article">
+    <div class="post-intro">
+      <div class="post-cover post-hero-cover">
+        <img src="../assets/blog/beg-zimoy-simferopol.webp" style="object-position: left center" alt="Бегунья в красной ветровке у развилки в вечернем парке после дождя" width="1440" height="720" fetchpriority="high" itemprop="image">
+        <span class="post-cover-tag">Зимой</span>
+      </div>
+      <header class="post-header">
+        <div class="post-date">
+          <time itemprop="datePublished" datetime="2026-12-19">19 декабря 2026</time> · 5 мин чтения
+        </div>
+        <h2>На дорожке вода или лёд?</h2>
+        <p class="post-dek">Днём прошёл дождь. К вечеру у дома уже сухо, а под фонарём в парке дорожка блестит. Как понять, это вода или лёд? С разбега проверять не стоит. Останьтесь на сухом участке. Если дальше приходится угадывать, куда поставить ногу, разворачивайтесь.</p>
+        <meta itemprop="headline" content="Бег зимой в Симферополе — что надеть и когда перенести пробежку" />
+        <meta itemprop="description" content="Как распознать наледь, выбрать одежду для ветра и дождя и найти освещённый участок в парке. Пример пробежки на 25 минут и две замены на случай гололёда." />
+        <meta itemprop="author" content="ПРОБег" />
+        <meta itemprop="articleSection" content="Зимой" />
+      </header>
+    </div>
+
+    <div class="post-body" itemprop="articleBody">
+      <p>В слабый дождь по хорошо освещённой дорожке с надёжным сцеплением можно пробежаться и новичку. А вот тонкую наледь легко принять за мокрый асфальт даже при небольшом плюсе. Смотрите прогноз на час возвращения, особенно если после оттепели холодает.</p>
+      <h3>Что проверить до первого бегового шага</h3>
+      <table aria-label="Что проверить до первого бегового шага" class="winter"><tr><th data-label="Что видно у дома" scope="col">Что видно у дома</th><th data-label="Что проверить на маршруте" scope="col">Что проверить на маршруте</th><th data-label="Как поступить" scope="col">Как поступить</th></tr><tr><td data-label="Что видно у дома">Сухо и светло</td><td data-label="Что проверить на маршруте">Виден ли путь обратно? Нет ли льда в тени?</td><td data-label="Как поступить">Начните с короткого круга рядом с выходом.</td></tr><tr><td data-label="Что видно у дома">Моросит дождь</td><td data-label="Что проверить на маршруте">Есть ли лужи на повороте, мокрая плитка, листья?</td><td data-label="Как поступить">На ровном участке бегите легко. Если подошва скользит, остановитесь.</td></tr><tr><td data-label="Что видно у дома">После дождя подмораживает</td><td data-label="Что проверить на маршруте">Есть ли сухой путь в обход блестящих пятен?</td><td data-label="Как поступить">На лёд не выходите. Нет сухого обхода — перенесите занятие в помещение.</td></tr><tr><td data-label="Что видно у дома">Сильный ветер</td><td data-label="Что проверить на маршруте">Что будет на открытом участке? Не летят ли ветки?</td><td data-label="Как поступить">Если порывы сбивают с шага или падают ветки, не выходите на пробежку.</td></tr><tr><td data-label="Что видно у дома">Уже темно</td><td data-label="Что проверить на маршруте">Видны ли ямы и край дорожки за пятном света?</td><td data-label="Как поступить">Возьмите фонарь, наденьте светоотражатели. Не видно покрытия — бегите днём.</td></tr></table>
+      <p>Представьте, что через десять минут вы промочили ноги и решили закончить. Сколько идти до тепла? Если придётся ждать автобус в мокрой футболке, лучше начать ближе к дому.</p>
+      <h3>Как одеться, если часть пути вы идёте пешком</h3>
+      <p>Когда вы бежите, в куртке может быть жарко. Стоит перейти на шаг, и ветер продувает влажную спину. Поэтому выбирайте одежду с учётом того, сколько вы будете идти. Если впереди долгая дорога от парка до остановки, пригодится сухая кофта.</p>
+      <img alt="Ветровка, лонгслив, бафф, перчатки, налобный фонарь и носки для зимней пробежки" height="720" loading="lazy" src="../assets/blog/beg-zimoy-ekipirovka.webp" width="1440"/>
+      <h4>Около +5…+10 °C, сухо и тихо</h4>
+      <p>Для начала попробуйте спортивную футболку с длинным рукавом, лёгкие беговые брюки и тонкие спортивные носки. Если мёрзнут уши или пальцы, добавьте повязку и лёгкие перчатки. При ветре возьмите тонкую ветровку, которую легко снять.</p>
+      <h4>От 0 до +5 °C, ветер и мелкий дождь</h4>
+      <p>Наденьте влагоотводящий лонгслив и лёгкую куртку с защитой от ветра и дождя, длинные тайтсы или брюки, носки из синтетики или шерсти, тонкую шапку и перчатки. Если ходьбы больше, чем бега, попробуйте добавить тонкий флис под куртку.</p>
+      <h4>Ниже нуля, дорожка сухая</h4>
+      <p>Начните с термобелья, тонкого утепляющего слоя и ветровки. Пригодятся более тёплые брюки, шапка, перчатки и носки, в которых пальцам свободно. Если после дождя ударил мороз, сначала убедитесь, что на пути нет льда.</p>
+      <p>Температуры здесь приблизительные. Уже на разминке спина взмокла? Снимите лишний слой, пока вы рядом с домом. Хлопок удерживает влагу, поэтому хлопковую футболку оставьте для переодевания. Сухой верх и запасные носки особенно пригодятся, если после финиша вы едете домой.</p>
+      <h3>Где бегать в Симферополе зимним вечером</h3>
+      <p>В парке Шевченко начните с дорожки по периметру. По оценке тренера клуба Яны, длина круга около 800 метров. Обходить его целиком необязательно. От входа дойдите до первого поворота и посмотрите, виден ли асфальт между фонарями. Если дальше темнее, вернитесь к входу тем же путём.</p>
+      <p>На набережной Салгира, по наблюдениям тренера клуба, освещение есть не везде. Удобно выбрать два заметных ориентира на освещённой прямой и бегать между ними. У моста проверьте, где меняется покрытие и хватает ли места разойтись с людьми.</p>
+      <p>В Гагаринском парке обратите внимание на переходы с асфальта на плитку. Если плитка скользкая, оставьте в маршруте только сухую часть. Даже знакомую дорожку после дождя осмотрите заново. В клубном <a href="https://yanaprobeg.ru/blog/gde-begat-v-simferopole.html">гиде по маршрутам</a> есть и другие места, а для тёплого дня пригодится <a href="https://yanaprobeg.ru/blog/beg-v-mezhsezone-krym.html">разбор бега в межсезонье</a>.</p>
+      <h3>Первые 25 минут без погони за темпом</h3>
+      <p>Первые 5 минут. Начните с ходьбы в укрытом от ветра месте. Постепенно ускорьте шаг, подвигайте плечами и несколько раз поднимитесь на носки. Если на холоде всё ещё двигаетесь скованно, продлите <a href="https://yanaprobeg.ru/blog/razminka-i-zaminka.html">разминку</a> и сделайте меньше повторов.</p>
+      <p>Следующие 15 минут. Бегите легко одну минуту, затем полторы минуты идите пешком. Повторите эту связку шесть раз. Попробуйте вслух сказать, до какого фонаря собираетесь бежать. Не хватает дыхания на фразу? Замедлитесь или перейдите на шаг раньше. При встречном ветре не пытайтесь удержать скорость по часам.</p>
+      <p>Последние 5 минут. Дойдите до тёплого помещения, переоденьтесь. Если промокли и вас знобит, заканчивайте сразу, даже если на часах всего семь минут.</p>
+      <h4>Когда нужна помощь</h4>
+      <p>Сильная дрожь, неловкость рук, спутанность сознания или невнятная речь могут указывать на переохлаждение. При подозрении на него звоните 112. Помогите человеку укрыться в тепле, сменить мокрую одежду на сухую и оставайтесь рядом.</p>
+      <h3>Чем заменить пробежку в гололёд</h3>
+      <h4>Если только привыкаете выходить на тренировку</h4>
+      <p>Оставьте привычное время старта. Дома освободите место на нескользком полу и включите две любимые песни. Под первую спокойно шагайте на месте, под вторую чередуйте обычный шаг и приставной. Если хочется продолжить, пройдите ещё один такой круг. В следующий раз вернитесь к своей обычной пробежке.</p>
+      <h4>Если готовитесь к забегу по плану</h4>
+      <p>Допустим, сегодня в плане 30 минут лёгкого бега. Если до зала можно безопасно добраться, попробуйте 5 минут ходьбы на дорожке, 20 минут лёгкого бега и ещё 5 минут ходьбы. Нет доступа к дорожке? Подойдёт привычная спокойная работа на велотренажёре по самочувствию. Сравнивайте усилие, а не километры.</p>
+      <p>Если на сегодня стояли интервалы, перенесите их. Если завтра у вас длительная, не добавляйте к ней сегодняшние быстрые отрезки. Обсудите с тренером, какую работу оставить на этой неделе.</p>
+      <h3>Как узнать, состоится ли открытая пробежка</h3>
+      <p>По <a href="https://yanaprobeg.ru/#schedule">расписанию ПРОБега</a> по субботам в 10:00 в парке Шевченко проходит бесплатная открытая пробежка. Можно прийти впервые и заранее предупредить, что вы чередуете бег и ходьбу.</p>
+      <p>Если с вечера обещают заморозки, уточните планы <a href="https://yanaprobeg.ru/trener-po-begu/">у Яны</a> накануне и проверьте сообщения клуба во ВКонтакте ещё раз перед выходом. Если погода резко изменилась и ответа пока нет, можно <a href="https://yanaprobeg.ru/#join">позвонить в клуб</a> по номеру +7 978 947-06-24.</p>
+      <blockquote><p>«Яна, здравствуйте! В субботу хочу прийти первый раз. Встречаемся в парке Шевченко в 10:00? Подскажите, где именно сбор и можно ли будет часть круга пройти пешком?»</p></blockquote>
+      <p>Даже если встречу подтвердили, а у вас во дворе сплошной лёд, останьтесь дома. Открытая пробежка бесплатна каждую субботу. Можно прийти в следующий раз.</p>
+    </div>
+
+    <aside class="post-share">
+      <a href="../blog.html">Все статьи блога</a>
+      <a href="https://yanaprobeg.ru/trener-po-begu/">О тренере</a>
+    </aside>
+  </article>
+
+  <section class="related" aria-label="Другие статьи">
+    <h3 class="related-title">Другие записи</h3>
+    <div class="blog-grid">
+
+      <article class="post-card">
+        <a href="kak-nachat-begat.html">
+          <div class="post-cover">
+            <img src="../assets/blog/start.jpg" alt="Как начать бегать с нуля: первая пробежка" loading="lazy">
+            <span class="post-cover-tag">Старт</span>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title">Как начать бегать: первая неделя</h2>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="post-card">
+        <a href="tehnika-bega.html">
+          <div class="post-cover">
+            <img src="../assets/blog/technique.jpg" alt="Техника бега: постановка стопы, каденс, работа рук" loading="lazy">
+            <span class="post-cover-tag">Техника</span>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title">Техника бега: 5 ошибок, которые делают все</h2>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="post-card">
+        <a href="pitanie-beguna.html">
+          <div class="post-cover">
+            <img src="../assets/blog/pitanie-beguna.jpg" alt="Питание бегуна: завтрак и перекусы до и после пробежки" loading="lazy">
+            <span class="post-cover-tag">Питание</span>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title">Питание бегуна: <em>что есть</em> до и после пробежки</h2>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">ПРОБег</div>
+        <p>Беговой клуб в Симферополе. Бегаем по кайфу, вместе и для всех уровней. Первая тренировка — бесплатно.</p>
+        <p class="footer-disclaimer">Тренировки по бегу имеют противопоказания. Перед началом занятий рекомендуется консультация врача. Подробнее — <a href="../terms.html#disclaimer">в условиях</a>.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <a href="../index.html#schedule">Расписание</a>
+        <a href="../index.html#pricing">Абонементы</a>
+        <a href="../index.html#yana">Тренер</a>
+        <a href="../index.html#faq">Вопросы</a>
+        <a href="../blog.html">Блог</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="https://vk.com/probeg_simf" target="_blank" rel="noopener">ВКонтакте · vk.com/probeg_simf</a>
+        <a class="club-phone" href="tel:+79789470624">+7 978 947-06-24</a>
+        <a href="../index.html#join">Записаться на тренировку</a>
+        <span style="display:block;padding:4px 0;font-size:0.95rem;">Симферополь · Крым</span>
+        <span style="display:block;padding:4px 0;font-size:0.95rem;">СБ 10:00 · парк Шевченко</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-reqs">
+        <span>Четверухина-Малова Яна Сергеевна · ИНН 910702854220 · Самозанятая (плательщик НПД)</span>
+        <span class="age-mark" aria-label="Возрастная маркировка 0+">0+</span>
+      </div>
+      <div class="footer-legal">
+        <a href="../terms.html">Публичная оферта</a>
+        <a href="../privacy-policy.html">Политика конфиденциальности</a>
+        <button type="button" id="openCookiePrefs" class="footer-link-btn">Управление cookies</button>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 ПРОБег · Бегаем по кайфу вместе</span>
+        <span>Симферополь · Крым</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
+  <div class="cookie-text">
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="../privacy-policy.html">Политика конфиденциальности</a>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Принять</button>
+    <button type="button" class="cookie-btn cookie-reject" id="cookieReject">Только необходимые</button>
+  </div>
+</div>
+
+
+
+<script>
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const closeMenu = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false'); };
+  burger.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('#mobileMenu [data-close], #mobileMenu a[href^="blog"]').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Scroll progress + floating CTA
+  const progress = document.getElementById('progress');
+  const floatCta = document.getElementById('floatCta');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (progress) progress.style.width = p + '%';
+    if (floatCta) {
+      if (h.scrollTop > 640) floatCta.classList.add('show'); else floatCta.classList.remove('show');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        // level bars
+        e.target.querySelectorAll('.level-bar i').forEach(bar => { bar.style.width = bar.dataset.w; });
+        // counters
+        e.target.querySelectorAll('[data-count]').forEach(el => animateCount(el));
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Counter animation
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target + suffix; return; }
+    const dur = 900; const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+  });
+</script>
+</body>
+</html>
