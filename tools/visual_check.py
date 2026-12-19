@@ -108,7 +108,7 @@ def capture(browser, root, path, size, fonts):
     page.route("**/*", lambda route: resources(route, root, fonts, missing))
     page.add_init_script("localStorage.setItem('probeg-consent', 'reject')")
     try:
-        page.goto(ORIGIN + "/" + path, wait_until="load")
+        page.goto(ORIGIN + "/" + capture_path(root, path), wait_until="load")
         page.add_style_tag(content="html {scroll-behavior:auto!important} * {transition:none!important}")
         page.evaluate("""async () => {
           document.querySelectorAll('svg').forEach(svg => {
@@ -155,7 +155,7 @@ def capture(browser, root, path, size, fonts):
             page.locator("#openCookiePrefs").evaluate("el => el.click()")
             page.wait_for_selector("#cookieBanner.show")
             yield "cookies", shot()
-        elif path == "blog.html":
+        elif path == "blog/":
             page.locator("#blog-more button").click()
             page.evaluate("scrollTo(0,0)")
             yield "все-статьи", shot(True)
@@ -163,8 +163,19 @@ def capture(browser, root, path, size, fonts):
         page.close()
 
 
+def capture_path(directory, path):
+    # Compare the same feed before and after the URL move, using each version's base URL.
+    if path == "blog/" and not (directory / "blog/index.html").is_file():
+        return "blog.html"
+    return path
+
+
 def routes(directory):
-    return {p.relative_to(directory).as_posix() for p in directory.rglob("*.html")}
+    paths = {p.relative_to(directory).as_posix() for p in directory.rglob("*.html")}
+    if {"blog.html", "blog/index.html"} & paths:
+        paths.difference_update({"blog.html", "blog/index.html"})
+        paths.add("blog/")
+    return paths
 
 
 def fingerprint(directory):

@@ -23,4 +23,4 @@
 - [Как начать бегать с нуля](https://yanaprobeg.ru/blog/kak-nachat-begat.html)
 - [Когда новичку нужен тренер по бегу](https://yanaprobeg.ru/blog/trener-po-begu-simferopol.html)
 - [Как подготовиться к забегу на 5 или 10 км](https://yanaprobeg.ru/blog/podgotovka-k-zabegu-5-10-km.html)
-- [Блог ПРОБег о тренировках и восстановлении](https://yanaprobeg.ru/blog.html)
+- [Блог ПРОБег о тренировках и восстановлении](https://yanaprobeg.ru/blog/)

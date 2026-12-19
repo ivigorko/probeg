@@ -12,8 +12,10 @@ INSTAGRAM = re.compile(rb"href=[\"'][^\"'\n]*(instagram\.com|instagr\.am)", re.I
 
 
 def check_metrika(root=ROOT):
+    # The legacy blog entry is a redirect, not a page that runs analytics.
     pages = sorted(path for path in root.rglob('*.html')
-                   if path.is_file() and path.name != 'template.html')
+                   if path.is_file() and path.name != 'template.html'
+                   and path.relative_to(root).as_posix() != 'blog.html')
     missing = []
     for path in pages:
         data = path.read_bytes()

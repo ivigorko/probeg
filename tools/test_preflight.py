@@ -33,11 +33,13 @@ class PreflightTests(unittest.TestCase):
         self.write('page with spaces.html', tag)
         self.write('nested/page.html', tag)
         self.write('nested/template.html', b'no counter')
+        self.write('blog.html', b'redirect, no counter')
+        (self.root / 'blog').mkdir()
         with redirect_stdout(StringIO()):
             self.assertEqual(0, preflight.check_metrika(self.root))
             for invalid in [tag + tag, tag + b'mc.yandex.ru/watch/103646147',
                             tag + b'mc.yandex.ru/metrika/tag.js', b'mc.yandex.ru/watch/103646147']:
-                self.write('blog.html', invalid)
+                self.write('blog/index.html', invalid)
                 self.assertEqual(1, preflight.check_metrika(self.root))
 
     def test_counter_id_and_case(self):

@@ -43,7 +43,7 @@ const remaining = cards.slice(9);
 button.textContent = 'Показать ещё ' + remaining.length;
 </script>'''
         self.write(
-            'blog.html',
+            'blog/index.html',
             '<main><div class="blog-grid" id="blog-posts">'
             + ''.join(self.card(name) for name in self.names)
             + '</div><div class="blog-footer" id="blog-more" hidden>'
@@ -65,7 +65,7 @@ button.textContent = 'Показать ещё ' + remaining.length;
 
     @staticmethod
     def card(target):
-        return f'<article class="post-card"><a href="{target}"><img src="assets/test.png" alt="Обложка"><h3>Заголовок</h3></a></article>'
+        return f'<article class="post-card"><a href="/{target}"><img src="/assets/test.png" alt="Обложка"><h3>Заголовок</h3></a></article>'
 
     @staticmethod
     def related_card(target):
@@ -145,14 +145,14 @@ button.textContent = 'Показать ещё ' + remaining.length;
         self.assert_failure('новая статья первой')
 
     def test_old_article_removed_from_full_blog_fails(self):
-        self.replace('blog.html', self.card(self.names[6]), '')
+        self.replace('blog/index.html', self.card(self.names[6]), '')
         self.assert_failure('HTML-лента')
     def test_missing_show_more_control_fails(self):
-        self.replace('blog.html', 'id="blog-more"', 'id="missing-blog-more"')
+        self.replace('blog/index.html', 'id="blog-more"', 'id="missing-blog-more"')
         self.assert_failure("{'id': 'blog-more'}")
 
     def test_wrong_initial_visible_count_fails(self):
-        self.replace('blog.html', 'cards.slice(9)', 'cards.slice(8)')
+        self.replace('blog/index.html', 'cards.slice(9)', 'cards.slice(8)')
         self.assert_failure('после девятой')
 
     def test_unsorted_blog_and_home_fail(self):

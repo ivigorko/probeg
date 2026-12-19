@@ -2,7 +2,7 @@
 
 Проверяет:
 1. На новых страницах (privacy-policy, terms) — есть все обязательные блоки
-2. На index.html и blog.html — cookie gate работает (Метрика НЕ инициализируется напрямую в <head>)
+2. На index.html и blog/index.html — cookie gate работает (Метрика НЕ инициализируется напрямую в <head>)
 3. На всех страницах есть ссылки на политику/оферту (если ожидается)
 4. JSON-LD в новых страницах валидный
 5. Внутренние ссылки на .html не битые
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 ROOT = Path(__file__).parent
-PAGES = ['index.html', 'blog.html', 'privacy-policy.html', 'terms.html']
+PAGES = ['index.html', 'blog/index.html', 'privacy-policy.html', 'terms.html']
 
 errors = []
 warnings = []
@@ -39,11 +39,11 @@ def ok(msg):
 
 # Test 1: cookie gate на главной и в блоге
 print('\n=== [1] Cookie consent gate (152-ФЗ) ===')
-for fname in ['index.html', 'blog.html']:
+for fname in ['index.html', 'blog/index.html']:
     html = (ROOT / fname).read_text(encoding='utf-8')
     print(f'\n[{fname}]')
     script = (ROOT / 'assets/consent.js').read_text(encoding='utf-8')
-    if (html.count('src="assets/consent.js"') == 1
+    if (len(re.findall(r'src="/?assets/consent\.js"', html)) == 1
             and html.count('data-metrika-counter="103646147"') == 1
             and 'mc.yandex.ru/' not in html and 'cookieBanner' in html
             and "if (saved === 'accept') loadYandexMetrika();" in script
@@ -106,7 +106,7 @@ for fname in PAGES:
             continue
         refs.add(target)
     for ref in sorted(refs):
-        if not (ROOT / ref).exists():
+        if not ((ROOT / ref.lstrip('/')) if ref.startswith('/') else (ROOT / fname).parent / ref).is_file():
             fail(f'[{fname}] битая ссылка: {ref}')
         else:
             ok(f'[{fname}] -> {ref}')
@@ -114,7 +114,7 @@ for fname in PAGES:
 
 # Test 5: footer — обязательные ссылки
 print('\n=== [5] Footer — реквизиты и правовые ссылки ===')
-for fname in ['index.html', 'blog.html', 'privacy-policy.html', 'terms.html']:
+for fname in ['index.html', 'blog/index.html', 'privacy-policy.html', 'terms.html']:
     if not (ROOT / fname).exists():
         continue
     html = (ROOT / fname).read_text(encoding='utf-8')
@@ -135,7 +135,7 @@ for fname in ['index.html', 'blog.html', 'privacy-policy.html', 'terms.html']:
 
 # Test 6: дисклеймер
 print('\n=== [6] Медицинский дисклеймер ===')
-for fname, label in [('index.html', 'pricing-секция'), ('blog.html', 'footer-disclaimer')]:
+for fname, label in [('index.html', 'pricing-секция'), ('blog/index.html', 'footer-disclaimer')]:
     html = (ROOT / fname).read_text(encoding='utf-8')
     if 'противопоказан' in html.lower() or 'проконсультируйтесь' in html.lower() or 'консультац' in html.lower():
         ok(f'[{fname}] ({label}) — дисклеймер про противопоказания')

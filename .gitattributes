@@ -1,1 +1,2 @@
 *.html -text whitespace=cr-at-eol
+sitemap.xml -text whitespace=cr-at-eol

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from tools.visual_check import compare, report
+from tools.visual_check import capture_path, compare, report, routes
 
 
 def sample(width=60, shift=0, color="black"):
@@ -26,6 +26,20 @@ class VisualTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.out = Path(tmp.name)
         self.diff = self.out / "diff.png"
+
+    def test_blog_move_keeps_the_same_comparison_surface(self):
+        old = self.out / "old"
+        new = self.out / "new"
+        (old / "blog").mkdir(parents=True)
+        (new / "blog").mkdir(parents=True)
+        for directory in (old, new):
+            (directory / "blog.html").touch()
+            (directory / "blog/article.html").touch()
+        (new / "blog/index.html").touch()
+        self.assertEqual(routes(old), {"blog/", "blog/article.html"})
+        self.assertEqual(routes(old), routes(new))
+        self.assertEqual(capture_path(old, "blog/"), "blog.html")
+        self.assertEqual(capture_path(new, "blog/"), "blog/")
 
     def test_self_and_antialiasing(self):
         self.assertEqual(compare(sample(), sample(), self.diff), 0)

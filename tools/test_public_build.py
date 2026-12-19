@@ -4,10 +4,11 @@ import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urldefrag, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 from xml.etree import ElementTree
 
 from tools.build_public import ROOT, build, public_files
+from tools.check_publication import read
 
 
 class PublicSiteTests(unittest.TestCase):
@@ -24,9 +25,75 @@ class PublicSiteTests(unittest.TestCase):
             self.assertNotIn(path, paths)
             paths.add(path)
         private = {'4-lapy/thanks.html', '4-lapy/consent.html', '4-lapy/privacy.html',
-                   '4-lapy/rules.html', '404.html'}
+                   '4-lapy/rules.html', '404.html', 'blog.html'}
         self.assertTrue(paths.isdisjoint(private))
         self.assertEqual(paths | private, {p.as_posix() for p in public_files() if p.suffix == '.html'})
+
+    def test_blog_uses_directory_canonical_url(self):
+        domain = 'https://yanaprobeg.ru'
+        target = '/blog/'
+        canonical = domain + target
+        aliases = {'/blog', '/blog.html', '/blog/index.html'}
+        pages = {loc.text for loc in ElementTree.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc')}
+        self.assertIn(canonical, pages)
+        self.assertTrue(pages.isdisjoint(domain + alias for alias in aliases))
+        redirect = read(ROOT / 'blog.html')
+        self.assertEqual([canonical], [node.attrs.get('href') for node in redirect.find('link', rel='canonical')])
+        self.assertEqual(['0; url=' + target], [node.attrs.get('content') for node in redirect.find(
+            'meta', **{'http-equiv': 'refresh'})])
+        self.assertEqual([target], [node.attrs.get('href') for node in redirect.find('a')])
+        self.assertFalse(redirect.find('main') or redirect.find('script'))
+        blog = read(ROOT / 'blog/index.html')
+        self.assertEqual([canonical], [node.attrs.get('href') for node in blog.find('link', rel='canonical')])
+        self.assertEqual([canonical], [node.attrs.get('content') for node in blog.find('meta', property='og:url')])
+        self.assertFalse(blog.find('meta', **{'http-equiv': 'refresh'}))
+        links = 0
+        for path in public_files():
+            if path.suffix != '.html' or path.as_posix() == 'blog.html':
+                continue
+            with self.subTest(page=path):
+                for node in read(ROOT / path).find('a'):
+                    href = node.attrs.get('href', '')
+                    if not href or href.startswith('#'):
+                        continue
+                    page = target if path.as_posix() == 'blog/index.html' else '/' + path.as_posix()
+                    url = urlparse(urljoin(domain + page, href))
+                    if url.netloc == 'yanaprobeg.ru' and url.path in aliases | {target}:
+                        self.assertEqual(url.path, target, href)
+                        links += 1
+        self.assertGreater(links, 0)
+
+    def test_blog_feed_resources_resolve_after_move(self):
+        domain = 'https://yanaprobeg.ru'
+        published = {p.as_posix() for p in public_files()}
+        feed = read(ROOT / 'blog/index.html')
+        for document_url in (domain + '/blog/', domain + '/blog/index.html'):
+            for node in feed.walk():
+                for attr in ('src', 'href'):
+                    href = node.attrs.get(attr)
+                    if not href:
+                        continue
+                    url = urlparse(urljoin(document_url, href))
+                    if url.netloc != 'yanaprobeg.ru':
+                        continue
+                    path = url.path.lstrip('/')
+                    if not path or path.endswith('/'):
+                        path += 'index.html'
+                    with self.subTest(page=document_url, href=href):
+                        self.assertIn(path, published)
+
+    def test_blog_navigation_links_to_coach_page(self):
+        target = '/trener-po-begu/'
+        pages = sorted((ROOT / 'blog').glob('*.html'))
+        self.assertTrue((ROOT / target.lstrip('/') / 'index.html').is_file())
+        for path in pages:
+            with self.subTest(page=path.relative_to(ROOT)):
+                doc = read(path)
+                for tag, attrs in (('nav', {}), ('div', {'id': 'mobileMenu'}), ('footer', {})):
+                    blocks = doc.find(tag, **attrs)
+                    self.assertEqual(len(blocks), 1)
+                    self.assertEqual([target], [node.attrs.get('href') for node in blocks[0].find('a')
+                                                if node.text() == 'Тренер'])
 
     def test_payment_page_keeps_noindex(self):
         html = (ROOT / '4-lapy/thanks.html').read_text(encoding='utf-8')

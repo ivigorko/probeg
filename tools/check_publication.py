@@ -73,8 +73,9 @@ def local_target(root, page, url):
     parsed = urlsplit(url)
     if parsed.scheme or parsed.netloc:
         return None
-    target = (root / unquote(parsed.path).lstrip('/') if parsed.path.startswith('/')
-              else page.parent / unquote(parsed.path)).resolve()
+    route_path = parsed.path + 'index.html' if parsed.path.endswith('/') else parsed.path
+    target = (root / unquote(route_path).lstrip('/') if route_path.startswith('/')
+              else page.parent / unquote(route_path)).resolve()
     if not target.is_relative_to(root.resolve()):
         raise ValueError('путь выходит за каталог сайта')
     return target
@@ -111,21 +112,21 @@ def validate(root=ROOT):
             if item.tag == 'img' and not item.attrs.get('alt', '').strip():
                 fail(page, f'отсутствует alt изображения: {url}')
 
-    if not all((root / name).is_file() for name in ['index.html', 'blog.html', 'sitemap.xml']):
-        return ['Отсутствует index.html, blog.html или sitemap.xml']
+    if not all((root / name).is_file() for name in ['index.html', 'blog/index.html', 'sitemap.xml']):
+        return ['Отсутствует index.html, blog/index.html или sitemap.xml']
     home = read(root / 'index.html')
-    blog = read(root / 'blog.html')
+    blog = read(root / 'blog/index.html')
     home_section = require('index.html', home, id='blog')
-    blog_main = require('blog.html', blog, tag='main')
-    blog_grid = require('blog.html', blog_main, id='blog-posts') if blog_main else None
-    blog_more = require('blog.html', blog_main, id='blog-more') if blog_main else None
+    blog_main = require('blog/index.html', blog, tag='main')
+    blog_grid = require('blog/index.html', blog_main, id='blog-posts') if blog_main else None
+    blog_more = require('blog/index.html', blog_main, id='blog-more') if blog_main else None
     if blog_more:
-        button = require('blog.html', blog_more, tag='button', **{'aria-controls': 'blog-posts'})
+        button = require('blog/index.html', blog_more, tag='button', **{'aria-controls': 'blog-posts'})
         if button and button.attrs.get('aria-expanded') != 'false':
-            fail('blog.html', 'кнопка «Показать ещё» должна начинать с aria-expanded="false"')
+            fail('blog/index.html', 'кнопка «Показать ещё» должна начинать с aria-expanded="false"')
         if 'hidden' not in blog_more.attrs:
-            fail('blog.html', 'блок кнопки «Показать ещё» должен быть скрыт до запуска JavaScript')
-    blog_source = (root / 'blog.html').read_text(encoding='utf-8')
+            fail('blog/index.html', 'блок кнопки «Показать ещё» должен быть скрыт до запуска JavaScript')
+    blog_source = (root / 'blog/index.html').read_text(encoding='utf-8')
     feed_patterns = {
         'лента должна скрывать карточки после девятой': r'cards\.slice\(\s*9\s*\)',
         'кнопка должна показывать число скрытых карточек':
@@ -135,29 +136,35 @@ def validate(root=ROOT):
     }
     for message, pattern in feed_patterns.items():
         if not re.search(pattern, blog_source):
-            fail('blog.html', message)
+            fail('blog/index.html', message)
 
     def card_urls(page, node):
         urls = []
         for card in node.find(tag='article', cls='post-card') if node else []:
             link = require(page, card, tag='a')
             resources(page, card)
-            if link:
-                urls.append(link.attrs.get('href', ''))
+            if link and link.attrs.get('href'):
+                try:
+                    target = local_target(root, root / page, link.attrs['href'])
+                except ValueError:
+                    # resources() has already reported the invalid URL.
+                    continue
+                if target is not None:
+                    urls.append(target.relative_to(root.resolve()).as_posix())
         if len(set(urls)) != len(urls):
             fail(page, 'повторные карточки статей')
         return urls
 
     home_urls = card_urls('index.html', home_section)
-    blog_urls = card_urls('blog.html', blog_grid)
+    blog_urls = card_urls('blog/index.html', blog_grid)
     if len(home_urls) != 6:
         fail('index.html', f'в #blog должно быть ровно 6 карточек, найдено {len(home_urls)}')
     if home_urls != blog_urls[:6]:
         fail('index.html', 'карточки должны совпадать с первыми шестью в HTML-ленте, новая статья первой')
-    article_paths = sorted(root.glob('blog/*.html'))
+    article_paths = sorted(path for path in root.glob('blog/*.html') if path.name != 'index.html')
     expected_urls = {path.relative_to(root).as_posix() for path in article_paths}
     if set(blog_urls) != expected_urls:
-        fail('blog.html', 'HTML-лента должна содержать по одной карточке каждой статьи')
+        fail('blog/index.html', 'HTML-лента должна содержать по одной карточке каждой статьи')
     try:
         sitemap = ElementTree.parse(root / 'sitemap.xml')
         sitemap_urls = [node.text for node in sitemap.findall('.//{*}loc')]
@@ -240,7 +247,7 @@ def validate(root=ROOT):
                 fail(page, 'неверный JSON-LD')
     dates = [published[url] for url in blog_urls if url in published]
     if dates != sorted(dates, reverse=True):
-        fail('blog.html', 'статьи должны быть отсортированы по дате, новые сверху')
+        fail('blog/index.html', 'статьи должны быть отсортированы по дате, новые сверху')
     return errors
 
 
