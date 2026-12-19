@@ -29,6 +29,48 @@ class CoachTests(unittest.TestCase):
         page.add_style_tag(content='* {transition: none !important}')
         return page
 
+    def test_same_menu_style_as_home(self):
+        urls = ('/blog/', '/blog/beg-zimoy-v-simferopole.html',
+                '/blog/oktyabr-2026.html', '/privacy-policy.html', '/terms.html')
+        for width in (1440, 1406, 940, 390):
+            page = self.visit(width)
+            reference = None
+            for path in ('/', *urls):
+                with self.subTest(width=width, path=path):
+                    page.goto(ORIGIN + path)
+                    page.evaluate('document.fonts.ready')
+                    mobile = width == 390
+                    if mobile:
+                        page.locator('#burger').click()
+                        page.locator('#mobileMenu').wait_for()
+                    actual = page.evaluate("""() => {
+                        const mobile = innerWidth <= 860;
+                        const menu = document.querySelector(mobile ? '#mobileMenu' : '.nav-links');
+                        const style = element => {
+                            const s = getComputedStyle(element);
+                            return [s.fontFamily, s.fontSize, s.fontWeight,
+                                s.letterSpacing, s.lineHeight, s.padding, s.gap];
+                        };
+                        const rect = element => {
+                            const r = element.getBoundingClientRect();
+                            return [r.x, r.width, r.height].map(v => Math.round(v * 10) / 10);
+                        };
+                        return [
+                            style(menu), rect(menu), style(document.querySelector('footer')),
+                            ...Array.from(menu.querySelectorAll('a'), a =>
+                                [a.textContent.trim(), style(a), rect(a)]),
+                            ...Array.from(document.querySelectorAll('.nav-phone, .nav-cta'), a =>
+                                [style(a), rect(a)]),
+                        ];
+                    }""")
+                    if reference is None:
+                        reference = actual
+                    else:
+                        self.assertEqual(reference, actual)
+                    if mobile:
+                        page.locator('#burger').click()
+                        page.locator('#mobileMenu').wait_for(state='hidden')
+
     def test_first_visit(self):
         for width, height in [(320, 568), (390, 844), (820, 1040), (1366, 768)]:
             with self.subTest(width=width):

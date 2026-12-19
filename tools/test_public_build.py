@@ -180,8 +180,7 @@ class PublicSiteTests(unittest.TestCase):
                     self.assertEqual((checkout / path).read_bytes().count(b'<!-- site-chrome:'), 3)
                     doc = read(dest / path)
                     styles = [link.attrs['href'] for link in doc.find('link', rel='stylesheet')]
-                    self.assertEqual(sum(href.endswith('/club-phone.css') for href in styles),
-                                     int(path.as_posix() != 'trener-po-begu/index.html'))
+                    self.assertEqual(1, sum(href.endswith('/club-phone.css') for href in styles))
                     for tag, attrs in (('nav', {}), ('div', {'id': 'mobileMenu'}), ('footer', {})):
                         block, = doc.find(tag, **attrs)
                         links = block.find('a')
@@ -201,6 +200,19 @@ class PublicSiteTests(unittest.TestCase):
                     else:
                         self.assertIn('(проверка подвала)', copyright.text())
                     self.assertEqual(len(doc.find('button', id='openCookiePrefs')), 1)
+
+    def test_shared_menu_and_footer_layout_has_one_stylesheet(self):
+        for path in public_files():
+            if path.suffix != '.html':
+                continue
+            source = (ROOT / path).read_text(encoding='utf-8')
+            if '<!-- site-chrome:nav -->' not in source:
+                continue
+            with self.subTest(page=path):
+                self.assertEqual(1, source.count('club-phone.css'))
+                inline_styles = '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', source, re.S))
+                self.assertNotRegex(inline_styles, r'(?:\.nav-links|\.mobile-menu|\.footer-top)\s*\{')
+                self.assertNotIn('<!-- site-chrome:mobile-arrow -->', source)
 
     def test_payment_page_keeps_noindex(self):
         html = (ROOT / '4-lapy/thanks.html').read_text(encoding='utf-8')

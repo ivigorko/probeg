@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;600;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;600;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
   /* =========================================================
@@ -91,71 +91,9 @@
   /* =========================================================
      NAV
      ========================================================= */
-  .nav {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(255,247,242,0.82);
-    border-bottom: 1px solid var(--magenta-soft);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 12px; padding-bottom: 12px; color: var(--ink);
-  }
-  .nav-logo { display: flex; align-items: center; gap: 12px; }
-  .nav-logo img { height: 54px; width: auto; display: block; }
-  .nav-logo .nav-wordmark {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-  }
-  .nav-links {
-    display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.2rem);
-    font-size: 0.95rem; font-weight: 600; color: var(--ink);
-  }
-  .nav-links a { position: relative; padding: 6px 0; transition: color 0.18s ease; }
-  .nav-links a::after {
-    content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
-    background: var(--magenta); transition: width 0.22s var(--ease);
-  }
-  .nav-links a:hover { color: var(--magenta); }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-links a.active { color: var(--magenta); }
-  .nav-links a.active::after { width: 100%; }
-  .nav-right { display: flex; align-items: center; gap: 14px; }
-  .nav-cta {
-    background: var(--magenta); color: var(--paper);
-    padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    transition: transform 0.18s ease, background 0.18s ease;
-  }
-  .nav-cta:hover { transform: translateY(-1px); background: var(--magenta-deep); }
-  .nav-burger {
-    display: none; width: 42px; height: 42px; border-radius: 12px;
-    border: 1px solid var(--magenta-soft); background: var(--paper);
-    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
-  }
-  .nav-burger span { width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s var(--ease), opacity 0.2s ease; }
-  body.menu-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  body.menu-open .nav-burger span:nth-child(2) { opacity: 0; }
-  body.menu-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* Mobile menu panel */
-  .mobile-menu {
-    position: fixed; inset: 0; top: 0; z-index: 55;
-    background: var(--magenta); color: var(--paper);
-    display: flex; flex-direction: column; justify-content: center;
-    padding: var(--gutter);
-    transform: translateY(-100%); transition: transform 0.4s var(--ease);
-    visibility: hidden;
-  }
-  body.menu-open .mobile-menu { transform: translateY(0); visibility: visible; }
-  .mobile-menu a { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(2rem, 9vw, 3.4rem); letter-spacing: -0.03em; padding: 0.35rem 0; line-height: 1.05; }
-  .mobile-menu a:active { color: var(--magenta-soft); }
-  .mobile-menu .mm-foot { margin-top: 2.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; letter-spacing: 0.08em; opacity: 0.9; }
 
-  @media (max-width: 860px) {
-    .nav-links, .nav-cta { display: none; }
-    .nav-burger { display: inline-flex; }
-  }
 
   /* =========================================================
      HERO
@@ -989,10 +927,7 @@
   }
   .cta-button:hover .arrow { transform: translateX(3px); }
 
-  footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: clamp(2.6rem, 5vw, 4rem) 0 2rem; }
     /* === Sync with index.html etalon (cycle-task 19.07.2026) === */
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding-bottom: 2.4rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
-@media (max-width: 760px){ .footer-top { grid-template-columns: 1fr; gap: 1.6rem; } }
 
   /* =========================================================
      FADE-IN
@@ -1019,21 +954,6 @@
   }
 
   /* === Footer/Cookie sync (19.07.2026) === */
-  .footer-brand { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--paper); letter-spacing: -0.01em; }
-  .footer-brand + p { margin-top: 0.7rem; max-width: 34ch; font-size: 0.95rem; line-height: 1.55; }
-  .footer-col h4 { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--magenta-soft); margin-bottom: 1rem; }
-  .footer-col a { display: block; padding: 4px 0; font-size: 0.95rem; color: rgba(255,255,255,0.72); transition: color 0.18s ease; }
-  .footer-col a:hover { color: var(--paper); }
-  .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.55); }
-  .footer-disclaimer { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.5; margin-top: 0.8rem; max-width: 36ch; }
-  .footer-disclaimer a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
-  .footer-disclaimer a:hover { color: var(--paper); }
-  .footer-reqs { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
-  .footer-reqs .age-mark { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.75); }
-  .footer-legal { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.88rem; }
-  .footer-legal a, .footer-legal .footer-link-btn { color: rgba(255,255,255,0.85); border-bottom: 1px dashed rgba(255,255,255,0.3); background: none; padding: 0; font-family: 'Manrope', system-ui, sans-serif; font-size: 0.88rem; cursor: pointer; }
-  .footer-legal a:hover, .footer-legal .footer-link-btn:hover { color: var(--paper); border-color: var(--paper); }
-  .footer-copy { display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.4rem; border-top: 1px solid rgba(255,255,255,0.08); }
   .cookie-banner {
     position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
     max-width: 760px; margin: 0 auto;
@@ -1260,7 +1180,6 @@
     margin-bottom: 1.5rem;
   }
 
-.footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
 .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
 .cookie-banner .cookie-actions { width: 100%; }
 .cookie-banner .cookie-btn { flex: 1; }
@@ -1398,7 +1317,7 @@
 <!-- site-chrome:nav -->
 
 <!-- Mobile menu -->
-<!-- site-chrome:mobile-arrow -->
+<!-- site-chrome:mobile -->
 
 <header class="blog-hero">
   <div class="wrap blog-hero-inner">
