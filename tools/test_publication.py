@@ -78,6 +78,10 @@ button.textContent = 'Показать ещё ' + remaining.length;
     def test_valid_site_and_legacy_h3_are_accepted(self):
         self.assertEqual([], validate(self.root))
 
+    def test_blogposting_is_accepted(self):
+        self.replace(self.names[0], '"@type": "Article"', '"@type": "BlogPosting"')
+        self.assertEqual([], validate(self.root))
+
     def test_missing_related_block_fails(self):
         source = (self.root / self.names[0]).read_text(encoding='utf-8')
         start, end = source.index('<section class="related">'), source.index('</section>') + len('</section>')

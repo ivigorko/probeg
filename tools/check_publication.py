@@ -245,9 +245,9 @@ def validate(root=ROOT):
             try:
                 data = json.loads(blocks[0].text())
                 items = data.get('@graph', [data])
-                articles = [item for item in items if item.get('@type') == 'Article']
+                articles = [item for item in items if item.get('@type') in {'Article', 'BlogPosting'}]
                 if len(articles) != 1:
-                    fail(page, 'JSON-LD должен содержать один Article')
+                    fail(page, 'JSON-LD должен содержать один Article или BlogPosting')
             except (ValueError, AttributeError, TypeError):
                 fail(page, 'неверный JSON-LD')
     dates = [published[url] for url in blog_urls if url in published]

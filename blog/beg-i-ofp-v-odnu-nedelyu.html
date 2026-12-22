@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Как совмещать бег и силовые тренировки в неделю — ПРОБег</title>
+<meta name="description" content="Как распределить бег и ОФП при подготовке к 10 км: два плана недели, порядок тренировок, отдых перед длительной и расписание ПРОБега в Симферополе." />
+<meta name="keywords" content="как совмещать бег и силовые, ОФП для бегунов Симферополь, расписание бега и силовых, силовая перед длительной пробежкой, ОФП при подготовке к 10 км" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;600;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     RESET & TOKENS
+     ========================================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+  :root {
+    /* Brand palette - extracted from the ПРОБег logo */
+    --magenta:      #EC1E76;   /* logo primary */
+    --magenta-deep: #B9145C;   /* hover / depth */
+    --magenta-soft: #FFD5E8;   /* pale wash */
+    --cream:        #FFF7F2;   /* warm background */
+    --cream-deep:   #FBEBE0;   /* subtle shift */
+    --ink:          #1A0A14;   /* near-black with warm undertone */
+    --ink-muted:    #6B4258;
+    --ink-faint:    #A38296;
+    --paper:        #FFFFFF;
+
+    /* Type scale */
+    --fs-hero:   clamp(3.5rem, 11vw, 10.5rem);
+    --fs-h2:     clamp(2rem, 5vw, 4rem);
+    --fs-h3:     clamp(1.4rem, 2.6vw, 2.1rem);
+    --fs-kicker: 0.78rem;
+    --fs-body:   1.0625rem;
+    --leading:   1.55;
+
+    /* Layout */
+    --maxw: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --space-section: clamp(72px, 9vw, 144px);
+
+    --radius: 4px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection { background: var(--magenta); color: var(--paper); }
+
+  /* =========================================================
+     UTILITY
+     ========================================================= */
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-kicker);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px; height: 1.5px;
+    background: currentColor;
+    display: inline-block;
+  }
+  .eyebrow.on-pink { color: var(--paper); }
+  .eyebrow.on-pink::before { background: var(--paper); }
+  .eyebrow.on-cream { color: var(--magenta-deep); }
+  .eyebrow.on-cream::before { background: var(--magenta-deep); }
+
+  /* =========================================================
+     NAV
+     ========================================================= */
+
+  /* Mobile menu panel */
+
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  .hero {
+    background: var(--magenta);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(48px, 8vw, 96px);
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Soft inner glow / texture */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(185,20,92,0.6), transparent 55%);
+    pointer-events: none;
+  }
+  /* Subtle grain */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.5; mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .hero-top {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .hero-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    display: inline-flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-kicker::before {
+    content: ''; width: 36px; height: 1px; background: var(--paper);
+    display: inline-block;
+  }
+
+  .hero-headline {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-hero);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    display: grid;
+    gap: 0.02em;
+  }
+  .hero-headline span {
+    display: block;
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-headline span:nth-child(1) { animation-delay: 0.05s; }
+  .hero-headline span:nth-child(2) { animation-delay: 0.18s; }
+  .hero-headline span:nth-child(3) { animation-delay: 0.31s; }
+  .hero-headline .accent-italic {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-bottom {
+    position: relative; z-index: 2;
+    margin-top: clamp(2rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+  }
+  .hero-copy {
+    max-width: 38ch;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.92);
+  }
+  .hero-meta {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 760px) {
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero { min-height: 80vh; }
+  }
+
+  /* =========================================================
+     YANA / ABOUT
+     ========================================================= */
+  .yana {
+    background: var(--magenta);
+    color: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    position: relative;
+    overflow: hidden;
+  }
+  .yana::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255,255,255,0.1), transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(0,0,0,0.15), transparent 50%);
+    pointer-events: none;
+  }
+
+  .yana-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  @media (max-width: 860px) { .yana-grid { grid-template-columns: 1fr; } }
+
+  .yana-photo-wrap {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .yana-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 50% / 28%;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.35),
+      0 0 0 8px rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
+  }
+  .yana-sticker {
+    position: absolute;
+    background: var(--paper);
+    color: var(--magenta-deep);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    z-index: 2;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  a.yana-sticker:hover { transform: scale(1.05) rotate(0deg); background: var(--magenta-soft); }
+  a.yana-sticker.top:hover { transform: scale(1.05) rotate(2deg); }
+  a.yana-sticker.bottom:hover { transform: scale(1.05) rotate(-2deg); }
+  .yana-sticker.top {
+    top: 6%; right: -4%;
+    transform: rotate(8deg);
+  }
+  .yana-sticker.bottom {
+    bottom: 8%; left: -6%;
+    transform: rotate(-6deg);
+  }
+  @media (max-width: 540px) {
+    .yana-sticker.top { right: 0; }
+    .yana-sticker.bottom { left: 0; }
+  }
+
+  .yana-text h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 1.2rem 0 1.5rem;
+  }
+  .yana-text h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+  .yana-quote {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    margin-bottom: 1.5rem;
+    max-width: 38ch;
+  }
+  .yana-bio {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+
+  .yana-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 1.5rem;
+    max-width: 460px;
+  }
+  .yana-stats div {
+    border-left: 2px solid var(--paper);
+    padding-left: 14px;
+  }
+  .yana-stats strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .yana-stats span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* =========================================================
+     SCHEDULE / LEVELS
+     ========================================================= */
+  .schedule {
+    background: var(--cream);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+  .schedule-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (max-width: 760px) { .schedule-head { grid-template-columns: 1fr; align-items: start; } }
+
+  .schedule-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-top: 1rem;
+  }
+  .schedule-head h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta);
+  }
+  .schedule-head p {
+    color: var(--ink-muted);
+    max-width: 36ch;
+    font-size: 1.05rem;
+  }
+
+  .schedule-cta {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: var(--magenta);
+    color: var(--paper);
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .schedule-cta:hover { transform: translateY(-2px); background: var(--magenta-deep); }
+  .schedule-cta .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--paper);
+    display: inline-block;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 880px) { .schedule-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .schedule-grid { grid-template-columns: 1fr; } }
+
+  .day-card {
+    background: var(--paper);
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    display: flex; flex-direction: column;
+    gap: 0.6rem;
+    min-height: 260px;
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .day-card:hover { background: #FFF0F5; }
+  .day-card.is-feature {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .day-card.is-feature:hover { background: var(--magenta-deep); }
+
+  .day-card .day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .day-card .day-name {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .day-card .day-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .day-card .day-what {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin-top: 0.4rem;
+  }
+  .day-card .day-tag {
+    margin-top: auto;
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 9px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.85;
+  }
+
+  .levels {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 760px) { .levels { grid-template-columns: 1fr; } }
+
+  .level-card {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .level-card .lvl-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--magenta-deep);
+  }
+  .level-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+  }
+  .level-card p {
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     PRICING
+     ========================================================= */
+  .pricing {
+    background: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    border-top: 1px solid var(--magenta-soft);
+  }
+  .pricing-head {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    max-width: 900px;
+  }
+  .pricing-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 1rem 0 1rem;
+  }
+  .pricing-head h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta);
+  }
+  .pricing-head p {
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    max-width: 50ch;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--magenta-soft);
+    border: 1px solid var(--magenta-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (min-width: 1000px) {
+    .pricing-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 760px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  .price-card {
+    background: var(--paper);
+    padding: clamp(1.6rem, 3vw, 2.4rem);
+    display: flex; flex-direction: column; gap: 0.6rem;
+    min-height: 360px;
+    position: relative;
+  }
+  .price-card.is-feature {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .price-card .p-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .price-card.is-feature .p-num { color: var(--magenta-soft); opacity: 1; }
+  .price-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+  }
+  .price-card .p-amount {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .price-card .p-amount small {
+    font-size: 0.4em;
+    font-weight: 500;
+    opacity: 0.7;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+  .price-card .p-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    opacity: 0.85;
+    margin-top: 0.4rem;
+  }
+  .price-card.is-feature .p-desc { opacity: 0.95; }
+  .price-card ul {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 1.2rem;
+    border-top: 1px solid currentColor;
+    border-color: rgba(0,0,0,0.1);
+  }
+  .price-card.is-feature ul { border-color: rgba(255,255,255,0.25); }
+  .price-card ul li {
+    font-size: 0.92rem;
+    padding: 6px 0;
+    display: flex; gap: 0.6rem;
+    align-items: baseline;
+  }
+  .price-card ul li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--magenta);
+  }
+  .price-card.is-feature ul li::before { color: var(--magenta-soft); }
+  .price-card .p-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--magenta-soft);
+    color: var(--magenta-deep);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .price-card.is-feature .p-tag {
+    background: var(--paper);
+    color: var(--magenta-deep);
+  }
+  .price-card .p-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: -0.01em;
+    margin-top: 1.2rem;
+    transition: transform 0.18s ease;
+  }
+  .price-card .p-button:hover { transform: translateY(-2px); }
+  .price-card:not(.is-feature) .p-button {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .price-card:not(.is-feature) .p-button:hover { background: var(--magenta-deep); }
+  .price-card.is-feature .p-button {
+    background: var(--paper);
+    color: var(--magenta-deep);
+  }
+  .price-card.is-feature .p-button:hover { background: var(--magenta-soft); }
+  .price-card .p-button .arrow {
+    font-size: 0.95rem;
+    transition: transform 0.18s ease;
+  }
+  .price-card .p-button:hover .arrow { transform: translateX(3px); }
+  .pricing-note {
+    margin-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* =========================================================
+     BLOG (preview on main page)
+     ========================================================= */
+  .blog {
+    background: var(--cream);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    border-top: 1px solid var(--magenta-soft);
+  }
+  .blog-head {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: end;
+  }
+  @media (max-width: 760px) { .blog-head { grid-template-columns: 1fr; } }
+  .blog-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: var(--fs-h2);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-top: 1rem;
+  }
+  .blog-head h2 em { font-style: italic; font-weight: 200; color: var(--magenta); }
+  .blog-head p { color: var(--ink-muted); max-width: 40ch; font-size: 1.05rem; }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 1000px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }
+
+  .post-card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px -10px rgba(185,20,92,0.25);
+  }
+  .post-card a { display: block; color: inherit; }
+
+  .post-cover {
+    aspect-ratio: 4 / 3;
+    display: block;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-cover::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .post-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .post-cover-glyph { display: none; }
+  .post-cover-glyph {
+    position: absolute;
+    right: -10px; bottom: -30px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(7rem, 14vw, 12rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(255,255,255,0.18);
+    pointer-events: none;
+  }
+  .cover-3 .post-cover-glyph { color: rgba(255,255,255,0.35); }
+  .post-cover-glyph small {
+    font-size: 0.4em; font-weight: 200; font-style: normal;
+  }
+
+  .post-tag {
+    position: relative;
+    background: rgba(255,255,255,0.95);
+    color: var(--magenta-deep);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .post-body { padding: 1.4rem 1.5rem 1.6rem; }
+  .post-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 0.7rem;
+  }
+  .post-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.6rem;
+  }
+  .post-excerpt {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .post-cta {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--magenta-deep);
+    letter-spacing: -0.01em;
+  }
+  .post-cta .arrow { transition: transform 0.18s ease; }
+  .post-card:hover .post-cta .arrow { transform: translateX(4px); }
+
+  .blog-footer {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex; justify-content: center;
+  }
+  .blog-all {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--magenta);
+    color: var(--paper);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .blog-all:hover { transform: translateY(-2px); background: var(--magenta-deep); }
+
+  /* =========================================================
+     CTA / FOOTER
+     ========================================================= */
+  .cta {
+    background: var(--magenta);
+    color: var(--paper);
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12), transparent 50%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  @media (max-width: 860px) { .cta-inner { grid-template-columns: 1fr; align-items: start; } }
+
+  .cta h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 1.2rem 0 0;
+  }
+  .cta h2 em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--magenta-soft);
+  }
+
+  .cta-contacts {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 1.5rem;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .contact-row label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.75;
+  }
+  .contact-row .val {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .contact-row .val:hover { opacity: 0.8; }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center; gap: 0.8rem;
+    background: var(--paper);
+    color: var(--magenta-deep);
+    padding: 18px 32px;
+    border-radius: 999px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s ease, background 0.2s ease;
+    margin-top: 1.5rem;
+  }
+  .cta-button:hover {
+    transform: translateY(-2px);
+    background: var(--magenta-soft);
+  }
+  .cta-button .arrow {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--magenta);
+    color: var(--paper);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+  }
+  .cta-button:hover .arrow { transform: translateX(3px); }
+
+    /* === Sync with index.html etalon (cycle-task 19.07.2026) === */
+
+  /* =========================================================
+     FADE-IN
+     ========================================================= */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero-headline span { opacity: 1; transform: none; }
+  }
+
+  /* === Footer/Cookie sync (19.07.2026) === */
+  .cookie-banner {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
+    max-width: 760px; margin: 0 auto;
+    background: var(--ink); color: var(--paper);
+    border-radius: 14px; padding: 1.1rem 1.3rem;
+    box-shadow: 0 18px 50px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(236,30,118,0.3);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    transform: translateY(160%); transition: transform 0.4s var(--ease);
+    font-size: 0.92rem; line-height: 1.45;
+  }
+  .cookie-banner.show { transform: translateY(0); }
+  .cookie-banner .cookie-text { flex: 1 1 280px; }
+  .cookie-banner .cookie-text strong { display: block; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--magenta-soft); }
+  .cookie-banner .cookie-text a { color: var(--magenta-soft); border-bottom: 1px solid currentColor; }
+  .cookie-banner .cookie-text a:hover { color: var(--paper); }
+  .cookie-banner .cookie-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .cookie-banner .cookie-btn {
+    padding: 9px 18px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 0.82rem;
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .cookie-banner .cookie-btn:hover { transform: translateY(-1px); }
+  .cookie-banner .cookie-accept { background: var(--magenta); color: var(--paper); }
+  .cookie-banner .cookie-accept:hover { background: var(--magenta-deep); }
+  .cookie-banner .cookie-reject { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,0.3); }
+  .cookie-banner .cookie-reject:hover { border-color: var(--paper); }
+
+.cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+.cookie-banner .cookie-actions { width: 100%; }
+.cookie-banner .cookie-btn { flex: 1; }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+@media (max-width: 540px) {
+    .cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 1rem; }
+    .cookie-banner .cookie-actions { width: 100%; }
+    .cookie-banner .cookie-btn { flex: 1; }
+  }
+
+  /* =========================================================
+       BLOG PAGE STYLES (index + individual posts)
+       ========================================================= */
+    .blog-hero {
+      background: var(--magenta);
+      color: var(--paper);
+      padding-top: clamp(72px, 9vw, 128px);
+      padding-bottom: clamp(48px, 7vw, 96px);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.12), transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(0,0,0,0.15), transparent 55%);
+      pointer-events: none;
+    }
+    .blog-hero-inner { position: relative; z-index: 1; }
+    .blog-hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 7.5vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin: 1.2rem 0 1.5rem;
+      text-transform: uppercase;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+    .blog-hero h1 em { font-style: italic; font-weight: 200; color: var(--magenta-soft); }
+    .blog-hero p {
+      max-width: 56ch;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+
+    .blog-list { background: var(--cream); padding-top: var(--space-section); padding-bottom: var(--space-section); }
+    .blog-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--magenta-deep);
+      margin-bottom: 2.5rem;
+    }
+    .blog-back:hover { color: var(--magenta); }
+
+    .post {
+      background: var(--paper);
+      border-radius: var(--radius);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      overflow: hidden;
+      scroll-margin-top: 120px;
+    }
+    .post-cover.post-hero-cover {
+      aspect-ratio: 16 / 9;
+      display: block;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-cover::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      opacity: 0.6; mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .post-cover-glyph {
+      position: absolute;
+      right: -10px; bottom: -50px;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: clamp(10rem, 22vw, 18rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: rgba(255,255,255,0.18);
+      pointer-events: none;
+    }
+    .cover-3 .post-cover-glyph { color: rgba(255,255,255,0.35); }
+
+    .post-cover-tag {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 1.4rem;
+      z-index: 2;
+      background: rgba(255,255,255,0.96);
+      color: var(--magenta-deep);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .image-caption { font-size: .85rem; line-height: 1.5; color: var(--muted, #5b5256); margin: .35rem 0 1.1rem; }
+    .post-hero-figure { min-width: 0; margin: 0; }
+    .post-intro .post-cover-tag { top: 1.4rem; bottom: auto; }
+    .post-header { padding: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 0; }
+    .post-intro { display: grid; align-items: center; }
+    .post-intro .post-date { color: var(--ink-muted); letter-spacing: 0.06em; }
+    @media (min-width: 860px) {
+      .post-intro { grid-template-columns: 1fr 1fr; background: var(--cream-deep); }
+      .post-intro .post-header { padding: clamp(1.35rem, 3vw, 2.5rem); }
+    }
+    .post > .post-body { max-width: 49rem; }
+    .post > .post-body h3[id] { scroll-margin-top: 100px; }
+    .post > .post-body img { width: 100%; height: auto; margin: 1.3rem 0; border-radius: var(--radius); }
+    .post > .post-body h3 { line-height: 1.35; text-wrap: pretty; }
+    .post > .post-body h4 { margin: 1.35rem 0 0.35rem; font-size: 1.1rem; }
+    .post > .post-body a { color: var(--magenta-deep); text-decoration: underline; text-underline-offset: 0.18em; }
+    .post > .post-body a:hover { color: var(--ink); }
+    .post > .post-body blockquote { font: inherit; background: var(--cream); padding: 1rem 1.2rem; }
+    .post > .post-body blockquote p { margin: 0; }
+    .post > .post-share { margin-top: 0; }
+    .post-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      margin-bottom: 1rem;
+    }
+    .post-header h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.55rem, 3vw, 2.55rem);
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+    .post-header h2 em { font-style: italic; font-weight: 200; color: var(--magenta); }
+    .post-dek {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .post-body {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+    .post-body p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+    .post-body p strong { color: var(--ink); font-weight: 700; }
+    .post-body h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      margin: 2rem 0 0.8rem;
+    }
+    .post-body ul, .post-body ol {
+      margin: 0 0 1.5rem 0;
+      padding-left: 1.4rem;
+    }
+    .post-body li {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+    .post-body blockquote {
+      border-left: 3px solid var(--magenta);
+      padding: 0.4rem 0 0.4rem 1.2rem;
+      margin: 1.5rem 0;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: var(--magenta-deep);
+    }
+
+    .post-share {
+      margin-top: 2.5rem;
+      padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--magenta-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .post-share a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--magenta-deep);
+    }
+    .post-share a:hover { color: var(--magenta); }
+
+    .related {
+      margin-top: clamp(3rem, 6vw, 5rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--magenta-soft);
+    }
+    .related-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* =========================================================
+       MOBILE TYPOGRAPHY FIX
+       Long headings were overflowing on phones (e.g. hero h1
+       "Бег в жару: 8 правил тренировок летом в Симферополе"
+       clipped to "...тренирово..."). Reduce sizes + word-wrap.
+       ========================================================= */
+    @media (max-width: 760px) {
+      .blog-hero h1 {
+        font-size: clamp(1.25rem, 7.65vw - 0.27rem, 3rem);
+        line-height: 1;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        hyphens: manual;
+      }
+      .blog-hero h1 span { display: inline-block; }
+      .post-header h2 {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .post-body h3 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .post-body p, .post-body li { font-size: 1.0625rem; }
+      .post-cover-glyph { font-size: 9rem; }
+    }
+    @media (max-width: 480px) {
+      .post-cover-glyph { font-size: 7rem; }
+    }
+
+    .post-intro .post-cover-tag { left: auto; right: 1.4rem; }
+    .shoe-compare { width:100%; table-layout:fixed; border-collapse:collapse; font:inherit; font-size:1rem; line-height:1.5; margin:1.5rem 0; }
+    .shoe-compare td,.shoe-compare th { text-align:left; vertical-align:top; padding:.75rem; overflow-wrap:anywhere; border-bottom:1px solid var(--cream-deep); }
+    .shoe-compare th { background:var(--ink); color:white; }
+    .shoe-compare td:first-child { font-weight:700; }
+    @media(max-width:760px) {
+      .shoe-compare,.shoe-compare tbody,.shoe-compare tr,.shoe-compare td { display:block; width:100%; }
+      .shoe-compare thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .shoe-compare td:first-child { background:var(--ink); color:white; border-radius:.6rem .6rem 0 0; }
+      .shoe-compare td:not(:first-child)::before { content:attr(data-label); font-weight:700; display:block; color:var(--magenta-deep); }
+      .shoe-compare tr { margin-bottom:1rem; }
+    }
+
+    .post > .post-body h2 {
+      font-family: 'Unbounded', sans-serif; font-weight: 700;
+      font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.35;
+      margin: 2rem 0 .8rem; overflow-wrap: anywhere; text-wrap: pretty;
+    }
+    .post > .post-body h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+</style>
+
+
+<meta name="author" content="ПРОБег" />
+<meta property="og:title" content="Как совместить бег и силовые тренировки в течение недели" />
+<meta property="og:description" content="Как распределить бег и ОФП при подготовке к 10 км: два плана недели, порядок тренировок, отдых перед длительной и расписание ПРОБега в Симферополе." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html" />
+<meta property="og:image" content="https://yanaprobeg.ru/assets/blog/beg-i-ofp-oblozhka.webp" />
+<meta property="og:image:alt" content="Двое бегунов выполняют выпады рядом со стадионом" />
+<meta property="og:image:width" content="1440" />
+<meta property="og:image:height" content="810" />
+<meta property="article:modified_time" content="2026-12-22" />
+<meta property="article:published_time" content="2026-12-22" />
+<meta property="article:section" content="Тренировки" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Как совместить бег и силовые тренировки в течение недели" />
+<meta name="twitter:description" content="Как распределить бег и ОФП при подготовке к 10 км: два плана недели, порядок тренировок, отдых перед длительной и расписание ПРОБега в Симферополе." />
+<meta name="twitter:image" content="https://yanaprobeg.ru/assets/blog/beg-i-ofp-oblozhka.webp" />
+<meta name="twitter:image:alt" content="Двое бегунов выполняют выпады рядом со стадионом" />
+<link rel="canonical" href="https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html#article",
+      "headline": "Как совместить бег и силовые тренировки в течение недели",
+      "description": "Как распределить бег и ОФП при подготовке к 10 км: два плана недели, порядок тренировок, отдых перед длительной и расписание ПРОБега в Симферополе.",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@id": "https://yanaprobeg.ru/#organization"
+      },
+      "publisher": {
+        "@id": "https://yanaprobeg.ru/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://yanaprobeg.ru/assets/blog/beg-i-ofp-oblozhka.webp",
+          "width": 1440,
+          "height": 810
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://yanaprobeg.ru/assets/blog/beg-i-ofp-podem-na-noski.webp",
+          "width": 1440,
+          "height": 810
+        }
+      ],
+      "articleSection": "Тренировки",
+      "inLanguage": "ru-RU",
+      "keywords": "как совмещать бег и силовые, ОФП для бегунов Симферополь, расписание бега и силовых, силовая перед длительной пробежкой, ОФП при подготовке к 10 км",
+      "timeRequired": "PT6M"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ПРОБег",
+          "item": "https://yanaprobeg.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://yanaprobeg.ru/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Как совместить бег и силовые тренировки в течение недели",
+          "item": "https://yanaprobeg.ru/blog/beg-i-ofp-v-odnu-nedelyu.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://yanaprobeg.ru/#organization",
+      "name": "ПРОБег",
+      "url": "https://yanaprobeg.ru/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://yanaprobeg.ru/assets/logo.png"
+      }
+    }
+  ]
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="../assets/club-phone.css">
+<script src="../assets/consent.js" data-metrika-counter="103646147" defer></script>
+<link rel="stylesheet" href="../assets/nav-scroll.css">
+<script src="../assets/nav-scroll.js" defer></script>
+</head>
+<body>
+
+<!-- =========================== NAV =========================== -->
+<!-- site-chrome:nav -->
+
+<!-- Mobile menu -->
+<!-- site-chrome:mobile -->
+
+<header class="blog-hero">
+  <div class="wrap blog-hero-inner">
+    <span class="eyebrow on-pink">Блог ПРОБег · Тренировки</span>
+    <h1>Как совместить <em>бег и силовые тренировки</em> в течение недели</h1>
+    <p>Как распределить бег и ОФП при подготовке к 10 км: два плана недели, порядок тренировок, отдых перед длительной и расписание ПРОБега в Симферополе.</p>
+  </div>
+</header>
+
+<main class="blog-list">
+<div class="wrap">
+  <a href="/blog/" class="blog-back">К списку статей</a>
+
+  <article class="post">
+    <div class="post-intro">
+      <figure class="post-hero-figure">
+        <div class="post-cover post-hero-cover">
+          <img src="/assets/blog/beg-i-ofp-oblozhka.webp" alt="Двое бегунов выполняют выпады рядом со стадионом" width="1440" height="810" fetchpriority="high">
+          <span class="post-cover-tag">Тренировки</span>
+        </div>
+      </figure>
+      <header class="post-header">
+        <div class="post-date"><time itemprop="datePublished" datetime="2026-12-22">22 декабря 2026</time> · 6 мин чтения · ПРОБег</div>
+        <h2>Бег и ОФП в одной неделе</h2>
+        <p class="post-dek">Если вы готовитесь к 5 или 10 км и бегаете два-три раза в неделю, начните с одной силовой тренировки. Поставьте её так, чтобы уставшие мышцы не мешали ключевой пробежке. Не обязательно разделять бег и ОФП по разным дням: короткую силовую можно выполнить после лёгкого бега, а между тяжёлыми занятиями оставить время для восстановления.</p>
+      </header>
+    </div>
+    <div class="post-body">
+      <h2>Почему бегуну нужна силовая подготовка</h2>
+<p>Бег развивает выносливость, а силовые упражнения дают мышцам возможность справляться с нагрузкой и удерживать движение под контролем. Исследования бегунов на средние и длинные дистанции показывают, что некоторые виды силовой работы улучшают экономичность бега: при той же скорости организм может расходовать меньше энергии. Это не означает, что любая силовая сделает вас быстрее или защитит от всех травм.</p>
+<p>ОФП в беговом плане — не отдельная гонка за весом и количеством повторений. Поддерживайте работу ног, стоп, корпуса, координацию и подвижность. Если вы только начинаете, уделите внимание технике и умеренному объёму. Какие упражнения подойдут, разобрали в отдельной <a href="/blog/ofp-dlya-begunov.html">статье об ОФП для бегунов</a>.</p>
+<h2>Как распределить бег и силовые по дням</h2>
+<p>Сначала отметьте в календаре самые важные пробежки: длительную и, если вы уже готовы к скоростной работе, темповую или интервальную. Между ними предусмотрите лёгкий бег и ОФП. Не ставьте непривычную тяжёлую силовую на ноги накануне темповой или длительной. Время восстановления зависит от нагрузки и опыта: оценивайте не только число прошедших часов, но и самочувствие.</p>
+<p>Ниже — два варианта недели для человека, который уже регулярно бегает и готовится к любительскому старту. Длительность и километраж выбирайте по текущему объёму, а не по дистанции будущего забега.</p>
+<h3>Вариант 1. Две пробежки и одна ОФП</h3>
+<ul>
+<li>Понедельник — отдых.</li>
+<li>Вторник — лёгкая самостоятельная пробежка в разговорном темпе.</li>
+<li>Среда — отдых.</li>
+<li>Четверг — отдых или спокойная прогулка.</li>
+<li>Пятница — ОФП в клубе в 19:00, без работы до отказа.</li>
+<li>Суббота — отдых.</li>
+<li>Воскресенье — более продолжительная лёгкая пробежка по своему плану.</li>
+</ul>
+<p>Такой вариант удобен, если пока нет времени или сил на три беговых дня. Если после пятничной силовой к воскресенью ноги всё ещё тяжёлые, сократите воскреснюю пробежку либо перенесите её. На следующей неделе уменьшите нагрузку на ноги в пятницу. Не добавляйте километры, чтобы компенсировать пропущенное.</p>
+<h3>Вариант 2. Три пробежки и одна ОФП при подготовке к 10 км</h3>
+<ul>
+<li>Понедельник — отдых.</li>
+<li>Вторник — короткий лёгкий бег самостоятельно.</li>
+<li>Среда, 19:00 — темповая или интервальная тренировка по своему уровню; если пока рано для скорости, лёгкий бег вместо неё.</li>
+<li>Четверг — отдых.</li>
+<li>Пятница, 19:00 — ОФП с учётом предстоящей длительной.</li>
+<li>Суббота — отдых.</li>
+<li>Воскресенье — длительная пробежка в лёгком темпе, длина по текущему плану.</li>
+</ul>
+<p>Если хочется прийти на бесплатную субботнюю пробежку, можно перенести на неё лёгкий бег со вторника. В таком случае суббота действительно должна остаться лёгкой. При усталости после пятницы или если пока трудно бегать два дня подряд, лучше перенести длительную на другой день либо заменить ею субботний бег и отдохнуть в воскресенье. Не пытайтесь посетить все занятия только потому, что они стоят в расписании.</p>
+<p>В клубе воскресная групповая длительная заявлена от 20 км. Это не ориентир для всех, кто готовится к 10 км. Согласуйте подходящую дистанцию с тренером или выполните собственную более короткую пробежку. Принцип построения длительной разобран в <a href="/blog/dlitelnaya-probezhka.html">материале о длительных пробежках</a>.</p>
+<figure><img src="/assets/blog/beg-i-ofp-podem-na-noski.webp" alt="Бегунья выполняет подъём на носки с гантелью в зале" width="1440" height="810" loading="lazy"></figure>
+<h2>Что лучше делать первым в один день: бег или силовую</h2>
+<p>Если главная задача — подготовиться к забегу, при совмещении с важной беговой работой логично начать с бега, пока ноги свежие. После лёгкой пробежки можно сделать короткую силовую, если техника упражнений остаётся уверенной. Если сегодня приоритет — силовая техника или развитие силы, начните с ОФП, а короткий лёгкий бег оставьте на потом или другой день.</p>
+<p>Не стоит превращать связку в два тяжёлых занятия подряд. Когда обе работы важны и интенсивны, лучше разнести их по дням или хотя бы по времени в течение дня. Универсального интервала, после которого любой бегун гарантированно восстановится, нет.</p>
+<h2>Можно ли делать силовую перед длительной пробежкой</h2>
+<p>В пятницу перед воскресной длительной допустима привычная умеренная ОФП. Не увеличивайте резко рабочие веса и число подходов, не экспериментируйте с непривычными прыжками. Если тяжёлая силовая возможна только в субботу, не планируйте её накануне длительной: перенесите силовую на более ранний день либо сдвиньте сам бег.</p>
+<p>Перед воскресным выходом оцените, как ходите по лестнице и ощущаете себя на разминке. Если ноги просто слегка устали, а движение свободное, начните спокойно и при необходимости уменьшите дистанцию. При выраженной усталости, нарушении техники или нарастающей боли не продолжайте тренировку через силу. Если боль сохраняется, обратитесь к врачу.</p>
+<h2>Что делать, когда неделя пошла не по плану</h2>
+<p>Пропустили среду? Не заменяйте четверговый отдых тяжёлыми интервалами и не пытайтесь в пятницу совместить их с полной силовой. Например, оставьте пятничную ОФП умеренной и воскресный лёгкий бег, а скоростное занятие верните на следующей неделе. Если в четверг освободилось время и вы хорошо восстановились, вместо пропущенной работы можно сделать спокойную пробежку, сохранив умеренную нагрузку в пятницу.</p>
+<p>После пятничной ОФП не отпускает усталость? Не добавляйте субботний бег. Если в воскресенье тяжесть сохраняется, сократите или пропустите длительную. Затем обсудите с тренером снижение объёма ОФП. Важно, чтобы силовая помогала бегать регулярно, а не лишала вас нескольких беговых дней.</p>
+<p>Если неделю за неделей приходится сокращать пробежки из-за ОФП, меняйте нагрузку, а не усиливайте её. Сначала уберите дополнительные подходы и тяжёлые упражнения на ноги; когда восстановление стабилизируется, добавляйте объём постепенно. При признаках острого заболевания отложите занятия.</p>
+<h2>Где в Симферополе заниматься бегом и ОФП в одном клубе</h2>
+<p>В ПРОБеге силовая подготовка для бегунов проходит по пятницам в 19:00. В среду в 19:00 — темповая и интервальная работа, в субботу в 10:00 — бесплатная открытая пробежка в парке Шевченко, в воскресенье в 09:00 — длительная. Это расписание группы, а не обязательный набор занятий. Начните с того количества тренировок, которое можете восстановить с учётом работы, сна и других нагрузок.</p>
+<p>Посмотрите <a href="/#schedule">расписание ПРОБега</a> и расскажите тренеру, сколько сейчас бегаете, на какую дистанцию готовитесь и в какие дни можете тренироваться. Так проще подобрать нагрузку, не складывая в одну неделю все занятия подряд.</p>
+    </div>
+    <aside class="post-share">
+      <a href="/blog/">Все статьи блога</a>
+      <a href="/trener-po-begu/">О тренере</a>
+    </aside>
+  </article>
+
+  <section class="related" aria-label="Другие статьи">
+    <h3 class="related-title">Другие записи</h3>
+    <div class="blog-grid">
+<article class="post-card">
+        <a href="/blog/ofp-dlya-begunov.html">
+          <div class="post-cover">
+          <img src="/assets/blog/ofp.jpg" alt="ОФП для бегунов: упражнения в парке" loading="lazy">
+          <span class="post-cover-tag">ОФП</span>
+        </div>
+          <div class="post-body">
+            <div class="post-meta">2 июня 2026 · 8 мин чтения</div>
+            <h2 class="post-title">ОФП для бегунов: <em>5 упражнений</em> на 20 минут</h2>
+            <p class="post-excerpt">Зачем бегунам силовая и какие 5 упражнений работают на всё тело за 20 минут. Пятничная ОФП-программа клуба.</p>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+<article class="post-card">
+        <a href="/blog/dlitelnaya-probezhka.html">
+          <div class="post-cover">
+            <img src="/assets/blog/dlitelnaya-probezhka.jpg" alt="Длинная пробежка: бегунья на длинной дистанции в Симферополе" loading="lazy">
+            <span class="post-cover-tag">Тренировки</span>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">5 августа 2026 · 7 мин чтения</div>
+            <h2 class="post-title">Длинная пробежка: <em>как бежать долго</em> и не угробить себя</h2>
+            <p class="post-excerpt">Длинная — генеральная репетиция забега. Какой темп и пульс (зона 2, 65–75%), сколько бегать новичку и любителю, правило 10% и разгрузочные недели, питание 30–60 г/ч, вода 150–200 мл каждые 20 мин. С FAQ и разбором 5 типичных ошибок.</p>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+<article class="post-card">
+        <a href="/blog/podgotovka-k-zabegu-5-10-km.html">
+          <div class="post-cover">
+          <img src="/assets/blog/podgotovka-k-zabegu-5-10-km.jpg" alt="Подготовка к забегу 5 и 10 км: тренировки на набережной Салгира" loading="lazy">
+          <span class="post-cover-tag">Старт</span>
+        </div>
+          <div class="post-body">
+            <div class="post-meta">22 июля 2026 · 9 мин чтения</div>
+            <h2 class="post-title">Подготовка к забегу 5 и 10 км: <em>8-12 недель</em> до финиша</h2>
+            <p class="post-excerpt">3 тренировки в неделю, чередование бега и ходьбы, длинная пробежка, taper, два крымских старта на выбор. Конкретный план по неделям, объёму и темпу.</p>
+            <span class="post-cta">Читать статью</span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- site-chrome:footer -->
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
+  <div class="cookie-text">
+    <strong>Настройки cookies</strong>
+    Яндекс.Метрика помогает понять, как пользуются сайтом. Включим её только с вашего согласия.
+    <a href="../privacy-policy.html">Политика конфиденциальности</a>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Принять</button>
+    <button type="button" class="cookie-btn cookie-reject" id="cookieReject">Только необходимые</button>
+  </div>
+</div>
+
+
+
+<script>
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const closeMenu = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false'); };
+  burger.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('#mobileMenu [data-close], #mobileMenu a[href^="blog"]').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Scroll progress + floating CTA
+  const progress = document.getElementById('progress');
+  const floatCta = document.getElementById('floatCta');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (progress) progress.style.width = p + '%';
+    if (floatCta) {
+      if (h.scrollTop > 640) floatCta.classList.add('show'); else floatCta.classList.remove('show');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        // level bars
+        e.target.querySelectorAll('.level-bar i').forEach(bar => { bar.style.width = bar.dataset.w; });
+        // counters
+        e.target.querySelectorAll('[data-count]').forEach(el => animateCount(el));
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Counter animation
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target + suffix; return; }
+    const dur = 900; const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+  });
+</script>
+</body>
+</html>

@@ -75,6 +75,7 @@ BINDINGS = (
     '<span style="display:block;padding:4px 0;font-size:0.95rem;">{short_day} {time} · {place}</span>',
     'открытой пробежкой {on_day}.',
     'хватает открытой {on_day}',
+    '{on_day} в {time} — бесплатная открытая пробежка {meeting_point}',
 )
 
 
