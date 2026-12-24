@@ -174,7 +174,10 @@ class CoachTests(unittest.TestCase):
         self.assertIn('42,2', page.locator('#message').input_value())
 
     def test_vk_goals(self):
-        page = self.visit()
+        page = self.visit(first_visit=True)
+        page.wait_for_selector('#cookieBanner.show')
+        page.locator('#cookieAccept').click()
+        self.assertTrue(page.evaluate('window.probegAnalyticsAllowed()'))
         page.evaluate("""() => {
             window.goals = [];
             window.ym = (id, method, name) => window.goals.push(name);
@@ -202,5 +205,5 @@ class CoachTests(unittest.TestCase):
         link.click()
         self.assertEqual(page.evaluate('copied'), draft)
         self.assertCountEqual(page.evaluate('goals'), [
-            'coach_form_open', 'coach_draft_copied', 'coach_vk_click', link.get_attribute('href')
+            'coach_form_open', 'coach_draft_copied', 'coach_vk_click', 'contact_vk_click', link.get_attribute('href')
         ])

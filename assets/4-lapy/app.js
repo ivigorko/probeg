@@ -18,6 +18,11 @@
     } catch { return ""; }
   }
 
+  var analyticsAccepted = false;
+  window.probegAnalyticsAllowed = function () {
+    return analyticsAccepted && !!(window.PR_M && window.PR_M.loaded);
+  };
+
   function configureYandexMetrika() {
     window.PR_M = window.PR_M || { id: 103646147, loaded: false };
     if (typeof window.loadYandexMetrika !== "function") {
@@ -42,13 +47,17 @@
       };
     }
     try {
-      if (localStorage.getItem("probeg-consent") === "accept") window.loadYandexMetrika();
+      if (localStorage.getItem("probeg-consent") === "accept") {
+        analyticsAccepted = true;
+        window.loadYandexMetrika();
+      }
     } catch {}
   }
 
   configureYandexMetrika();
   window.addEventListener("storage", function (event) {
     if ((event.key === "probeg-consent" || event.key === null) && window.PR_M.loaded && event.newValue !== "accept") {
+      analyticsAccepted = false;
       window.location.reload();
     }
   });
@@ -465,6 +474,7 @@
     function hide() { banner.classList.remove("show"); }
     var showTimer;
     function save(value) {
+      analyticsAccepted = value === "accept";
       window.clearTimeout(showTimer);
       try { localStorage.setItem(key, value); } catch {}
       if (value === "accept" && typeof window.loadYandexMetrika === "function") window.loadYandexMetrika();

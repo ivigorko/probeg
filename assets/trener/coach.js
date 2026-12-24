@@ -443,7 +443,7 @@ positionBar();
     if(button.hasAttribute('data-day')&&freeRun.checked) when.querySelector('[value="flex"]').checked=true;
     draft();
     dialog.showModal();
-    if(typeof window.ym==='function')window.ym(103646147,'reachGoal','coach_form_open');
+    if(typeof window.ym==='function'&&window.probegAnalyticsAllowed?.())window.ym(103646147,'reachGoal','coach_form_open');
     fields.scrollTop=0;
     message.scrollTop=0;
     if(button.hasAttribute('data-pick')||button.hasAttribute('data-day')){
@@ -487,11 +487,12 @@ positionBar();
     } finally {copying=false;}
     if(!dialog.open || message.value!==text)return;
     manual.hidden=false;
-    if(copied&&typeof window.ym==='function')window.ym(103646147,'reachGoal','coach_draft_copied');
+    if(copied&&typeof window.ym==='function'&&window.probegAnalyticsAllowed?.())window.ym(103646147,'reachGoal','coach_draft_copied');
     if(copied){
       status.textContent='Текст скопирован. Вставьте его в чат и нажмите «Отправить».';
       window.open(link.href,'_blank','noopener,noreferrer');
-      if(typeof window.ym==='function')window.ym(103646147,'reachGoal','coach_vk_click');
+      if(typeof window.probegTrackContact==='function')window.probegTrackContact(link,'booking_dialog');
+      if(typeof window.ym==='function'&&window.probegAnalyticsAllowed?.())window.ym(103646147,'reachGoal','coach_vk_click');
     }else{
       status.textContent='Скопируйте выделенный текст вручную и откройте ВКонтакте.';
     }
@@ -500,7 +501,7 @@ positionBar();
 document.addEventListener('click',event=>{
   if(event.defaultPrevented)return;
   const href=event.target.closest('a')?.getAttribute('href');
-  if(!href||typeof window.ym!=='function')return;
+  if(!href||typeof window.ym!=='function'||!window.probegAnalyticsAllowed?.())return;
   if(href.startsWith('tel:'))window.ym(103646147,'reachGoal','coach_phone_click');
   if(href.startsWith('https://vk.com/'))window.ym(103646147,'reachGoal','coach_vk_click');
 });

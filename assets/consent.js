@@ -8,6 +8,8 @@
   let timer;
   let saved;
   try { saved = localStorage.getItem(key); } catch { saved = null; }
+  let analyticsAccepted = saved === 'accept';
+  window.probegAnalyticsAllowed = () => analyticsAccepted && loaded;
 
   function loadYandexMetrika() {
     if (loaded || counter !== 103646147) return;
@@ -33,6 +35,7 @@
   }
 
   function decide(value) {
+    analyticsAccepted = value === 'accept';
     clearTimeout(timer);
     try { localStorage.setItem(key, value); } catch { /* Выбор действует в текущем окне. */ }
     banner.classList.remove('show');
@@ -47,6 +50,7 @@
   if (saved === 'accept') loadYandexMetrika();
   window.addEventListener('storage', function (event) {
     if ((event.key === key || event.key === null) && loaded && event.newValue !== 'accept') {
+      analyticsAccepted = false;
       location.reload();
     }
   });

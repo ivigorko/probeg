@@ -77,6 +77,7 @@ BINDINGS = (
     'хватает открытой {on_day}',
     '{on_day} в {time} — бесплатная открытая пробежка {meeting_point}',
     'В ПРОБеге открытая пробежка проходит по {plural_day} в {time} {meeting_point}.',
+    'В ПРОБеге открытая {open_run} начинается в {time} {meeting_point};',
 )
 
 

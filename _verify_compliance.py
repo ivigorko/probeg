@@ -45,7 +45,7 @@ for fname in ['index.html', 'blog/index.html']:
     html = render_file(ROOT / fname)
     print(f'\n[{fname}]')
     script = (ROOT / 'assets/consent.js').read_text(encoding='utf-8')
-    if (len(re.findall(r'src="/?assets/consent\.js"', html)) == 1
+    if (len(re.findall(r'src="/?assets/consent\.js(?:\?v=\d{8}-\d+)?"', html)) == 1
             and html.count('data-metrika-counter="103646147"') == 1
             and 'mc.yandex.ru/' not in html and 'cookieBanner' in html
             and "if (saved === 'accept') loadYandexMetrika();" in script
