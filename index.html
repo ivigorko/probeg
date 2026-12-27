@@ -32,7 +32,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "SportsActivityLocation"],
+  "@type": ["LocalBusiness", "SportsActivityLocation", "SportsOrganization"],
   "@id": "https://yanaprobeg.ru/#organization",
   "name": "ПРОБег — беговой клуб в Симферополе",
   "alternateName": "ПРОБег",
@@ -52,9 +52,14 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "19:00", "closes": "20:30" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "11:00" }
   ],
-  "founder": { "@type": "Person", "name": "Яна", "jobTitle": "Тренер по бегу" },
-  "knowsAbout": ["Бег", "Тренировки по бегу", "Пульсовые зоны", "Техника бега", "ОФП для бегунов", "Подготовка к забегам"],
-  "audience": { "@type": "PeopleAudience", "suggestedMinAge": 14, "suggestedMaxAge": 99 }
+  "founder": {
+    "@type": "Person",
+    "@id": "https://yanaprobeg.ru/trener-po-begu/#yana",
+    "name": "Яна Четверухина-Малова",
+    "jobTitle": "Тренер по бегу",
+    "url": "https://yanaprobeg.ru/trener-po-begu/"
+  },
+  "knowsAbout": ["Бег", "Тренировки по бегу", "Пульсовые зоны", "Техника бега", "ОФП для бегунов", "Подготовка к забегам"]
 }
 </script>
 
