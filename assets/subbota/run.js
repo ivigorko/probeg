@@ -12,7 +12,8 @@
   const counter = single(".count b");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const wide = window.matchMedia("(min-width:861px) and (min-height:561px)");
-  const toggle = single("#still");
+  const narrow = matchMedia("(max-width:860px)");
+  const nav = single(".nav");
 
 
   const fixed = n => Number(n.toFixed(2));
@@ -69,22 +70,25 @@
     const disks = Array.from(layers.discs.children);
     const glints = Array.from(layers.stars.children);
     let previous = -1;
-    return value => {
+    let previousMode = false;
+    return (value, mobileTransition = false) => {
       const p = Math.round(value*10000)/10000;
-      if (p===previous) return;
+      if (p===previous && mobileTransition===previousMode) return;
       previous = p;
+      previousMode = mobileTransition;
       const t = smooth(.06,.84,p);
       const u = smooth(1.09,1.85,p);
       const at = (a,b,c) => fixed(transition(a,b,c,t,u));
       const spring = Math.sin(t*Math.PI)-Math.sin(u*Math.PI);
       const leave = smooth(.07,.55,p);
-      fade(layers.runner,1-smooth(.19,.52,p));
+      fade(layers.runner,1-smooth(.19,mobileTransition ? .83 : .52,p));
       fade(layers.flutter, Math.abs(spring)*.98);
       attr(layers.runner,"transform","translate("+fixed(leave*196)+" "+fixed(-46*leave-22*Math.sin(leave*Math.PI))+")");
       fade(layers.lines,1-smooth(.13,.5,p));
       attr(layers.lines,"transform","translate("+fixed(-leave*98)+" "+fixed(leave*11)+")");
-      fade(layers.grove,smooth(.58,.84,p)*(1-smooth(1.05,1.39,p)));
-      fade(layers.faces,smooth(1.64,1.9,p));
+      fade(layers.grove,smooth(mobileTransition ? .3 : .58,.84,p) *
+        (1-smooth(1.05,mobileTransition ? 1.76 : 1.39,p)));
+      fade(layers.faces,smooth(mobileTransition ? 1.28 : 1.64,1.9,p));
       disks.forEach((disk,i) => {
         const [a,b,c] = discs[i];
         circle(disk,at(a[0],b[0],c[0]),at(a[1],b[1],c[1])-spring*(i-1)*23,at(a[2],b[2],c[2]));
@@ -121,6 +125,7 @@
 
   let quiet = reduced.matches;
   let sticky = false;
+  let mobile = false;
   let frame = 0;
   let current = -1;
   let stops = [];
@@ -137,7 +142,17 @@
       counter.textContent = "0"+(active+1);
     }
     if(quiet) return;
-    if(sticky) {
+    if(mobile) {
+      // Each transition takes place while its illustration is in view.
+      const bounds = chapters.slice(0,2).map(chapter => chapter.querySelector(".stage").getBoundingClientRect());
+      bounds.forEach(({top,height},i) => {
+        if(height>0) {
+          const center = top+height*.5;
+          const progress = 1-smooth(header+height*.65,header+height*1.35,center);
+          scenes[i](i+progress,true);
+        }
+      });
+    } else if(sticky) {
       scenes[0](p);
       ruler.style.setProperty("--progress",fixed(50*p)+"%");
     } else {
@@ -154,38 +169,37 @@
     if(!frame) frame = requestAnimationFrame(paint);
   }
   function measure() {
-    header = getComputedStyle(single(".nav")).position==="sticky" ? single(".nav").offsetHeight : 0;
+    header = getComputedStyle(nav).position==="sticky" ? nav.offsetHeight : 0;
+    if(narrow.matches) root.style.setProperty("--mobile-header", header+"px");
     stops = chapters.map(section=>section.getBoundingClientRect().top + scrollY - header);
     queue();
   }
   function configure() {
+    quiet = reduced.matches;
+    mobile = !quiet && narrow.matches;
+    root.classList.toggle("mobile-story",mobile);
     sticky = !quiet && wide.matches;
     root.classList.toggle("quiet",quiet);
     root.classList.toggle("flow",sticky);
-    attr(toggle,"aria-checked",String(quiet));
     rail.hidden = !sticky;
     scenes.forEach((scene,i)=>scene(i));
     measure();
-    paint();
   }
-  function setPreference() {
-    quiet = reduced.matches;
-    configure();
-  }
-  toggle.hidden = false;
-  toggle.addEventListener("click",()=>{quiet=!quiet;configure();});
-  for (const media of [reduced,wide]) {
-    const handler = media===wide ? configure : setPreference;
+  for (const media of [reduced,wide,narrow]) {
+    const handler = configure;
     if(media.addEventListener) media.addEventListener("change",handler);
     else media.addListener(handler);
   }
   window.addEventListener("scroll",queue,{passive:true});
   window.addEventListener("resize",measure);
   window.addEventListener("pageshow",measure);
-  window.addEventListener("beforeprint",()=>scenes.forEach((scene,i)=>scene(i)));
+  window.addEventListener("beforeprint",()=>{
+    scenes.forEach((scene,i)=>scene(i));
+  });
   window.addEventListener("afterprint",configure);
   if("ResizeObserver" in window){
     const observer = new ResizeObserver(measure);
+    observer.observe(nav);
     chapters.forEach(section=>observer.observe(section));
   }
   configure();

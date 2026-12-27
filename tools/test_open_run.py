@@ -31,6 +31,15 @@ class OpenRunTests(unittest.TestCase):
         self.assertIn('href="/trener-po-begu/#start"', page)
         self.assertIn('href="/#schedule"', page)
 
+    def test_run_page_controls_and_link(self):
+        page = render_file(ROOT / PATH.strip('/') / 'index.html')
+        self.assertNotIn('id="still"', page)
+        self.assertNotIn('Записываться заранее', page)
+        self.assertIn('href="#park"', page)
+        self.assertIn('id="park"', page)
+        home = render_file(ROOT / 'index.html')
+        self.assertIn(f'class="run-link" href="{PATH}"', home)
+
     def test_incoming_links(self):
         for name in ('index.html', 'blog/gde-begat-v-simferopole.html',
                      'trener-po-begu/index.html'):

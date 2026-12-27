@@ -330,6 +330,16 @@
   .day-card .day-time { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
   .day-card .day-what { font-size: 0.96rem; line-height: 1.5; opacity: 0.9; margin-top: 0.3rem; }
   .day-card .day-tag { margin-top: auto; align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 9px; border: 1px solid currentColor; border-radius: 999px; opacity: 0.85; }
+  .day-card .run-link {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:auto; padding:12px 10px; min-height:48px; border-radius:999px;
+    background:#1A0A14; color:#FFF7F2; text-decoration:none;
+    font:750 1rem/1.3 'Manrope',sans-serif;
+  }
+  .day-card .run-link svg { flex:none; color:#ff83b7; }
+  .day-card .run-link:is(:hover,:focus-visible) { background:#FFF7F2; color:#1A0A14; }
+  .day-card .run-link:is(:hover,:focus-visible) svg { color:#b00851; }
+  .day-card .run-link:focus-visible { outline:3px solid #1A0A14; outline-offset:3px; }
 
   .levels { margin-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--magenta-soft); border: 1px solid var(--magenta-soft); border-radius: var(--radius); overflow: hidden; }
   @media (max-width: 760px){ .levels { grid-template-columns: 1fr; } }
@@ -664,7 +674,7 @@
         <span class="day-name">Суббота</span>
         <span class="day-time">10:00</span>
         <p class="day-what">Бесплатная открытая пробежка в парке Шевченко. Темп подбирается под группу.</p>
-        <a class="day-tag" href="/subbotnyaya-probezhka/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Бесплатно · Где бежим?</a>
+        <a class="run-link" href="/subbotnyaya-probezhka/"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Где бежим?</a>
       </article>
 
       <article class="day-card">
